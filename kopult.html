@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxINwBvBveQiB3GDbcgPYNbpZmmB_pizC034W9GYciYBQDpTIT464UhFwM-1Qrq2Ye1/exec";
+</script>
+<style>
+body{font-family:'Segoe UI',sans-serif;background:transparent;color:#1e293b;padding:8px;margin:0}
+.container{max-width:980px;margin:0 auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.08);border:1px solid #e2e8f0}
+.top-bar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.top-bar h2{border:none;padding:0;margin:0;color:#0f172a}
+.btn-admin{background:#334155;color:#fff;padding:7px 14px;font-size:.85rem;margin:0;width:auto;border-radius:6px}.btn-admin:hover{background:#0f172a}
+h3{border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:26px 0 16px;color:#0f172a;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.sec-title{background:#f1f5f9;border-left:4px solid #2563eb;padding:7px 12px;margin:18px 0 8px;font-size:.98rem;font-weight:700;color:#0f172a;display:flex;justify-content:space-between;align-items:center;border-radius:0 6px 6px 0}
+.sec-title.hatfal{border-left-color:#0284c7}.sec-title.lefuto{border-left-color:#7c3aed}.sec-title.sziget{border-left-color:#ea580c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column}
+label{font-size:.82rem;font-weight:600;margin-bottom:4px;color:#475569}
+input,select,textarea{padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:.95rem;background:#fff}
+.stone-preview-box{display:flex;align-items:center;gap:15px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:14px}
+.stone-img{width:95px;height:95px;border-radius:8px;object-fit:cover;background:#e2e8f0;border:1px solid #cbd5e1;flex-shrink:0;cursor:zoom-in}
+.stone-info h4{margin:0 0 4px;font-size:1.05rem}
+.zoom-hint{font-size:.78rem;color:#2563eb;margin-top:4px;display:inline-block;cursor:pointer;font-weight:600}
+.sub-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px}
+.sub-box-title{font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:12px}.checkbox-item{display:flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer}
+.cut-card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-top:8px}
+.cut-card-hdr{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700;color:#1e293b;margin-bottom:8px}
+.layout-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+.layout-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+.assembly-thumb{width:190px;height:125px;border-radius:8px;border:1px solid #93c5fd;background:#fff;cursor:pointer;display:block;flex-shrink:0;transition:transform .15s;box-shadow:0 2px 6px rgba(0,0,0,.06)}.assembly-thumb:hover{transform:scale(1.04);border-color:#2563eb}
+.summary-box{background:#0f172a;color:#fff;padding:16px;border-radius:10px;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat span{display:block;font-size:.75rem;color:#94a3b8}.stat strong{font-size:1.2rem;color:#38bdf8}.stat.total strong{color:#4ade80;font-size:1.4rem}
+button{background:#2563eb;color:#fff;border:none;padding:12px;font-size:1rem;font-weight:bold;border-radius:8px;cursor:pointer;width:100%;margin-top:14px}button:hover{background:#1d4ed8}button:disabled{background:#94a3b8;cursor:not-allowed}
+.btn-edit-mode{background:#d97706}.btn-edit-mode:hover{background:#b45309}.btn-save{background:#16a34a}.btn-save:hover{background:#15803d}
+.btn-3d-all{background:#0f172a;padding:8px 14px;font-size:.88rem;margin:0;width:auto;border-radius:6px}.btn-3d-all:hover{background:#1e293b}
+.btn-sm{padding:5px 8px;font-size:.8rem;margin:0 2px;width:auto;border-radius:5px}.btn-add-cut{background:#0284c7;padding:6px 12px;font-size:.82rem;margin:0;width:auto;border-radius:6px}
+.btn-edit{background:#f59e0b}.btn-del{background:#ef4444}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px;margin-bottom:8px}th,td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:middle}th{background:#f8fafc;color:#475569;font-weight:600}tr.editing-row{background:#fef3c7}
+.iso-thumb{width:88px;height:66px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;display:block;transition:transform .15s}.iso-thumb:hover{transform:scale(1.08);border-color:#2563eb}
+.totals-panel{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-top:14px;text-align:right;font-size:.95rem;line-height:1.7}.totals-panel .grand{font-size:1.25rem;font-weight:800;color:#0f172a;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:6px}
+#status{margin-top:10px;text-align:center;font-weight:bold;font-size:.95rem}
+.modal{display:none;position:fixed;z-index:9999;inset:0;width:100vw;height:100vh;background:rgba(15,23,42,.92);justify-content:center;align-items:center;padding:10px;box-sizing:border-box}.modal img{width:96vw;height:94vh;object-fit:contain;border-radius:8px}
+.modal-3d-box{background:#0f172a;width:96vw;height:92vh;border-radius:12px;border:1px solid #334155;display:flex;flex-direction:column;overflow:hidden;position:relative}.modal-3d-hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1e293b;color:#fff;font-size:.9rem;gap:10px;flex-wrap:wrap}.btn-hdr{padding:6px 12px;font-size:.82rem;margin:0;width:auto;border-radius:6px}
+#canvas3dWrap{flex:1;width:100%;height:100%;cursor:grab}#canvas3dWrap:active{cursor:grabbing}
+.admin-box{background:#fff;width:94vw;max-width:780px;max-height:90vh;border-radius:12px;padding:20px;overflow-y:auto;box-sizing:border-box}.admin-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px}.admin-tbl input{width:78px;padding:5px;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar"><h2>Kőpult Árazó Kalkulátor (€)</h2><button type="button" class="btn-admin" onclick="openAdminModal()">⚙️ Adattörzs / Árak</button></div>
+  <div class="grid">
+    <div class="form-group"><label>Munkaszám *</label><input type="text" id="jobNumber" placeholder="pl. M-2026-001" oninput="calculate()"></div>
+    <div class="form-group"><label style="color:#0f172a">Elemtípus *</label><select id="itemType" onchange="onItemTypeChange()"><option value="pult">Pult</option><option value="sziget">Sziget</option><option value="hatfal">Hátfal</option><option value="lefutó">Lefutó</option></select></div>
+    <div class="form-group"><label>Bútor alkód</label><select id="subCode" onchange="calculate()"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>K</option><option>L</option><option>M</option><option>N</option><option>P</option><option>Q</option></select></div>
+    <div class="form-group"><label style="color:#2563eb">📂 Mentett munkaszám</label><select id="savedJobsSelect" onchange="loadSavedQuote(this.value)"><option value="">-- Új ajánlat / Válassz --</option></select></div>
+  </div>
+  <div id="szigetOptionsBox" class="sub-box" style="display:none;background:#fff7ed;border-color:#fdba74">
+    <div class="sub-box-title" style="color:#9a3412;margin-bottom:6px"><span>🏝️ Sziget kiegészítő elemek (automatikus hozzáadás a listához és a 3D-hez)</span></div>
+    <div class="grid" style="margin-bottom:0;align-items:end">
+      <div class="form-group"><label>Lefutó a szigethez</label><select id="szigetLegMode" onchange="onSzigetOptChange()"><option value="none">Nincs lefutó</option><option value="left">Bal oldalra</option><option value="right">Jobb oldalra</option><option value="both">Mindkét oldalra (Bal + Jobb)</option></select></div>
+      <div class="form-group" id="szigetLegHWrap" style="display:none"><label>Lefutó magassága (mm)</label><input type="number" id="szigetLegHeight" value="900" min="100"></div>
+      <div class="form-group"><label class="checkbox-item" style="font-weight:600;color:#9a3412;padding-bottom:8px"><input type="checkbox" id="szigetBeuloChk" onchange="onSzigetOptChange()"> Beülő hátfal (sziget alatt)</label></div>
+      <div class="form-group" id="szigetBeuloHWrap" style="display:none"><label>Beülő hátfal magassága (mm)</label><input type="number" id="szigetBeuloHeight" value="880" min="100"></div>
+      <div class="form-group" id="szigetBeuloOffWrap" style="display:none"><label>Beugrás a hátuljától (mm)</label><input type="number" id="szigetBeuloOffset" value="300" min="0"></div>
+    </div>
+  </div>
+  <div id="attachBox" class="sub-box" style="display:none;background:#f0fdf4;border-color:#86efac">
+    <div class="sub-box-title" style="color:#166534;margin-bottom:6px"><span>🔗 Csatolás pulthoz vagy szigethez (a 3D összeállításhoz)</span></div>
+    <div class="grid" style="margin-bottom:0">
+      <div class="form-group"><label>Melyik elemhez csatlakozzon?</label><select id="parentPultSelect" onchange="calculate()"><option value="">-- Nincs csatolva (különálló) --</option></select></div>
+      <div class="form-group" id="attachSideWrap" style="display:none"><label>Pozíció</label><select id="attachSide" onchange="calculate()"><option value="left">Bal széle alatt</option><option value="right">Jobb széle alatt</option></select></div>
+      <div class="form-group" id="attachOffsetWrap" style="display:none"><label>Beugrás hátulról (mm)</label><input type="number" id="attachOffset" value="300" min="0" oninput="calculate()"></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="form-group"><label>Kő gyártó</label><select id="manufacturer" onchange="updateCategories()"><option value="Silestone">Silestone</option><option value="DEKTON">DEKTON</option></select></div>
+    <div class="form-group"><label>Vastagság (mm)</label><select id="thickness" onchange="updateCategories()"><option value="12">12 mm</option><option value="20" selected>20 mm</option><option value="30">30 mm</option></select></div>
+    <div class="form-group"><label>Kő kategória</label><select id="category" onchange="updateStoneTypes()"></select></div>
+    <div class="form-group"><label>Kő típusa / Szín (kereshető)</label><input type="text" id="stoneType" list="stoneTypeList" placeholder="Írd be vagy válassz..." oninput="onStoneInput()" onchange="onStoneInput()" onfocus="populateAllStoneOptions();this.select()"><datalist id="stoneTypeList"></datalist></div>
+  </div>
+  <div class="stone-preview-box">
+    <img id="stoneImg" class="stone-img" src="https://placeholder.com" alt="Kő minta" onclick="openModal()">
+    <div class="stone-info"><h4 id="previewTitle">Kapcsolódás...</h4><span class="zoom-hint" onclick="openModal()">🔍 Kattints a képre a nagyításhoz</span></div>
+  </div>
+  <div class="grid">
+    <div class="form-group"><label>Hosszúság (mm)</label><input type="number" id="length" value="2000" min="0" oninput="calculate()"></div>
+    <div class="form-group"><label>Szélesség / Magasság (mm)</label><input type="number" id="width" value="600" min="0" oninput="calculate()"></div>
+  </div>
+  <div class="sub-box">
+    <div class="sub-box-title"><span>Élmegmunkálás (Hosszúság 1 = elem eleje / teteje)</span></div>
+    <div class="checkbox-group">
+      <label class="checkbox-item"><input type="checkbox" id="edgeL1" onchange="calculate()"> Hosszúság 1 (eleje)</label>
+      <label class="checkbox-item"><input type="checkbox" id="edgeL2" onchange="calculate()"> Hosszúság 2 (hátulja)</label>
+      <label class="checkbox-item"><input type="checkbox" id="edgeW1" onchange="calculate()"> Szélesség 1 (bal)</label>
+      <label class="checkbox-item"><input type="checkbox" id="edgeW2" onchange="calculate()"> Szélesség 2 (jobb)</label>
+    </div>
+  </div>
+  <div id="backPolishBox" class="sub-box" style="display:none;background:#f5f3ff;border-color:#c4b5fd">
+    <div class="sub-box-title" style="color:#5b21b6;margin-bottom:6px"><span>Extra felületkezelés (Lefutó / Sziget)</span></div>
+    <div class="grid" style="margin-bottom:0;align-items:center">
+      <label class="checkbox-item" style="font-weight:600;color:#4c1d95"><input type="checkbox" id="backPolish" onchange="onBackPolishToggle()"> Hátsó polír hozzáadása (m² alapú)</label>
+      <div class="form-group" id="polishWidthWrap" style="display:none"><label style="color:#5b21b6">Polírozott sáv szélessége (mm)</label><input type="number" id="backPolishWidth" value="100" min="1" oninput="calculate()"></div>
+    </div>
+  </div>
+  <div class="sub-box">
+    <div class="sub-box-title"><span>Méretezett kivágások (egyedileg állítható méret és hely)</span><button type="button" class="btn-add-cut" onclick="addCutout()">+ Új kivágás hozzáadása</button></div>
+    <div id="cutoutsContainer"><div style="font-size:.82rem;color:#64748b">Nincs hozzáadott kivágás. Kattints a gombra új nyílás felvételéhez.</div></div>
+  </div>
+  <div id="backsplashHolesBox" class="sub-box" style="display:none;background:#f0f9ff;border-color:#7dd3fc">
+    <div class="sub-box-title" style="color:#0369a1"><span>🔌 Pozicionált furatok (Hátfal – pl. dugaljak)</span><button type="button" class="btn-add-cut" onclick="addBacksplashHole()">+ Új furatcsoport</button></div>
+    <div id="bsHolesContainer"><div style="font-size:.82rem;color:#64748b">Nincs hozzáadott pozicionált furat.</div></div>
+  </div>
+  <div class="grid">
+    <div class="form-group"><label>Furat < 50mm (db)</label><input type="number" id="holeSmall" value="0" min="0" oninput="calculate()"></div>
+    <div class="form-group"><label>Furat 50–80mm (db)</label><input type="number" id="holeLarge" value="0" min="0" oninput="calculate()"></div>
+  </div>
+  <div class="summary-box">
+    <div class="stat"><span>Terület</span><strong id="dispArea">0.00 m²</strong></div>
+    <div class="stat"><span>Súly</span><strong id="dispWeight">0.0 kg</strong></div>
+    <div class="stat"><span>Élmegmunkálás</span><strong id="dispEdge">0.00 fm</strong></div>
+    <div class="stat"><span>Csomagolás</span><strong id="dispPack">-</strong></div>
+    <div class="stat total"><span>Eladási tételár</span><strong id="dispTotal">0,00 €</strong></div>
+  </div>
+  <button type="button" id="addBtn" onclick="saveItemToList()">+ Elem hozzáadása a listához</button>
+  <h3><span>Hozzáadott kövek</span><span id="itemCount" style="font-size:.9rem;color:#64748b">0 db</span></h3>
+  <div class="sub-box" style="background:#fefce8;border-color:#fde047;margin-bottom:12px">
+    <div class="sub-box-title" style="color:#854d0e;margin-bottom:6px"><span>🔄 Kő típusának tömeges cseréje a listában</span><span id="selectedCountBadge" style="font-size:.8rem;color:#a16207">0 kijelölve</span></div>
+    <div class="grid" style="margin-bottom:0;align-items:end">
+      <div class="form-group"><label>Melyik tételekre?</label><select id="bulkTargetMode" style="padding:7px;font-size:.88rem"><option value="selected">Csak a kijelölt tételekre</option><option value="all">Összes hozzáadott kőre</option></select></div>
+      <div class="form-group"><label>Új kő típusa (kereshető)</label><input type="text" id="bulkStoneInput" list="stoneTypeList" placeholder="Írd be vagy válassz..." onfocus="populateAllStoneOptions();this.select()" style="padding:7px;font-size:.88rem"></div>
+      <div class="form-group"><button type="button" onclick="applyBulkStoneChange()" style="margin:0;padding:8px 12px;font-size:.88rem;background:#ca8a04">✓ Kő cseréje és újraszámolás</button></div>
+    </div>
+  </div>
+  <div class="layout-bar">
+    <div class="layout-controls">
+      <div class="form-group"><label style="color:#1e3a8a">Főpult kiválasztása:</label><select id="mainSlabSelect" onchange="updateAssemblyPreview()" style="padding:6px 8px;font-size:.88rem"><option value="0">#1 pult</option></select></div>
+      <div class="form-group"><label style="color:#1e3a8a">Csatlakozás (pultokhoz):</label><select id="assemblyType" onchange="updateAssemblyPreview()" style="padding:6px 8px;font-size:.88rem"><option value="line">Különálló / Egyenes sor</option><option value="L-right">L-alak: Jobb oldalra csatlakozik</option><option value="L-left">L-alak: Bal oldalra csatlakozik</option><option value="U">U-alak: Bal és Jobb oldalra is</option></select></div>
+      <button type="button" class="btn-3d-all" onclick="openAssembly3d()">🧊 Teljes 3D nézet</button>
+    </div>
+    <canvas id="assemblyThumb" class="assembly-thumb" width="380" height="250" onclick="openAssembly3d()" title="Teljes 3D összeállítás"></canvas>
+  </div>
+  <div id="groupedListsWrap">
+    <div class="sec-title"><span>1. Pultok</span><span id="cntPult">0 db</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="width:28px"><input type="checkbox" id="chkAllPult" onchange="toggleGroupSelect('pult',this.checked)"></th><th>3D</th><th># / Munkaszám</th><th>Alkód</th><th>Kő</th><th>Méret</th><th>m² / kg</th><th>Megmunkálás</th><th>Eladási ár</th><th>Művelet</th></tr></thead><tbody id="bodyPult"><tr><td colspan="10" style="text-align:center;color:#94a3b8">Nincs hozzáadott pult</td></tr></tbody></table></div>
+    <div class="sec-title hatfal"><span>2. Hátfalak</span><span id="cntHatfal">0 db</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="width:28px"><input type="checkbox" id="chkAllHatfal" onchange="toggleGroupSelect('hatfal',this.checked)"></th><th>3D</th><th># / Munkaszám</th><th>Alkód</th><th>Kő / Csatolás</th><th>Méret</th><th>m² / kg</th><th>Megmunkálás</th><th>Eladási ár</th><th>Művelet</th></tr></thead><tbody id="bodyHatfal"><tr><td colspan="10" style="text-align:center;color:#94a3b8">Nincs hozzáadott hátfal</td></tr></tbody></table></div>
+    <div class="sec-title lefuto"><span>3. Lefutók</span><span id="cntLefuto">0 db</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="width:28px"><input type="checkbox" id="chkAllLefuto" onchange="toggleGroupSelect('lefutó',this.checked)"></th><th>3D</th><th># / Munkaszám</th><th>Alkód</th><th>Kő / Csatolás</th><th>Méret</th><th>m² / kg</th><th>Megmunkálás</th><th>Eladási ár</th><th>Művelet</th></tr></thead><tbody id="bodyLefuto"><tr><td colspan="10" style="text-align:center;color:#94a3b8">Nincs hozzáadott lefutó</td></tr></tbody></table></div>
+    <div class="sec-title sziget"><span>4. Szigetek</span><span id="cntSziget">0 db</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="width:28px"><input type="checkbox" id="chkAllSziget" onchange="toggleGroupSelect('sziget',this.checked)"></th><th>3D</th><th># / Munkaszám</th><th>Alkód</th><th>Kő</th><th>Méret</th><th>m² / kg</th><th>Megmunkálás</th><th>Eladási ár</th><th>Művelet</th></tr></thead><tbody id="bodySziget"><tr><td colspan="10" style="text-align:center;color:#94a3b8">Nincs hozzáadott sziget</td></tr></tbody></table></div>
+  </div>
+  <div class="totals-panel" id="totalsPanel"><div>Összesített súly: <b>0.0 kg</b> | Elemek eladási ára: <b>0,00 €</b></div><div>Automatikus szállítási költség: <b>0,00 €</b></div><div class="grand">Mindösszesen: 0,00 €</div></div>
+  <button id="saveBtn" class="btn-save" onclick="submitAll()">Mentés a Google Sheetbe</button>
+  <div id="status"></div>
+</div>
+<div id="imgModal" class="modal" onclick="this.style.display='none'"><img id="modalImg" src=""></div>
+<div id="modal3d" class="modal"><div class="modal-3d-box"><div class="modal-3d-hdr"><span id="title3d" style="font-weight:bold">3D Nézet</span><div style="display:flex;gap:8px;align-items:center"><span style="font-size:.78rem;color:#94a3b8">🖱️ Bal gomb: forgatás | Görgő: nagyítás</span><button type="button" class="btn-hdr" style="background:#2563eb" onclick="open3dInNewWindow()">↗ Megnyitás külön ablakban</button><button type="button" class="btn-hdr" style="background:#ef4444" onclick="close3d()">✕ Bezárás</button></div></div><div id="canvas3dWrap"></div></div></div>
+<div id="adminModal" class="modal"><div class="admin-box"><div class="admin-hdr"><h3 style="margin:0;border:none;padding:0">⚙️ Adattörzs és Árak kezelése</h3><button type="button" class="btn-hdr" style="background:#ef4444" onclick="closeAdminModal()">✕ Bezárás</button></div><div id="adminLoginBox"><div class="form-group"><label>Admin jelszó megadása (alapértelmezett: admin2026)</label><input type="password" id="adminPassInput" placeholder="Írd be a jelszót..." onkeydown="if(event.key==='Enter')verifyAdmin()"></div><button type="button" onclick="verifyAdmin()">Belépés a szerkesztőbe</button><div id="adminLoginErr" style="color:#dc2626;font-weight:bold;margin-top:8px;font-size:.9rem"></div></div><div id="adminEditorBox" style="display:none"></div></div></div>
+<script>
+let appData={categories:[],stoneTypes:[],fees:{},savedQuotes:{}},currentCalc={},itemsList=[],currentCutouts=[],currentBsHoles=[],editIndex=-1,shippingCost=0,grandTotal=0,active3dScene=null,verifiedAdminPass="",selectedIndices=new Set();
+const formatEur=n=>Number(n).toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function openModal(){const s=document.getElementById('stoneImg').src;if(s&&!s.includes('placeholder')){document.getElementById('modalImg').src=s;document.getElementById('imgModal').style.display='flex'}}
+window.onload=()=>loadDataFromSheet();
+function onItemTypeChange(){
+  const t=document.getElementById('itemType').value;
+  document.getElementById('szigetOptionsBox').style.display=(t==='sziget')?'block':'none';
+  document.getElementById('attachBox').style.display=(t==='hatfal'||t==='lefutó')?'block':'none';
+  document.getElementById('attachSideWrap').style.display=(t==='hatfal'||t==='lefutó')?'flex':'none';
+  document.getElementById('attachOffsetWrap').style.display=(t==='hatfal')?'flex':'none';
+  const sideSel=document.getElementById('attachSide');
+  if(t==='lefutó'){sideSel.innerHTML='<option value="left">Bal széle alatt</option><option value="right">Jobb széle alatt</option>';}
+  else if(t==='hatfal'){sideSel.innerHTML='<option value="top">Hátulja felett (normál hátfal)</option><option value="under">Hátulja alatt (sziget beülő hátfal)</option>';}
+  document.getElementById('backPolishBox').style.display=(t==='lefutó'||t==='sziget')?'block':'none';
+  if(t!=='lefutó'&&t!=='sziget'){document.getElementById('backPolish').checked=false;onBackPolishToggle();}
+  document.getElementById('backsplashHolesBox').style.display=(t==='hatfal')?'block':'none';
+  refreshParentPultDropdown();calculate();
+}
+function onSzigetOptChange(){
+  const chk=document.getElementById('szigetBeuloChk').checked;
+  document.getElementById('szigetLegHWrap').style.display=(document.getElementById('szigetLegMode').value!=='none')?'flex':'none';
+  document.getElementById('szigetBeuloHWrap').style.display=chk?'flex':'none';
+  document.getElementById('szigetBeuloOffWrap').style.display=chk?'flex':'none';
+}
+function onBackPolishToggle(){document.getElementById('polishWidthWrap').style.display=document.getElementById('backPolish').checked?'flex':'none';calculate();}
+function refreshParentPultDropdown(){
+  const sel=document.getElementById('parentPultSelect'),prev=sel.value;
+  const pultok=itemsList.filter(x=>(x.itemType||'pult')==='pult');
+  const szigetek=itemsList.filter(x=>x.itemType==='sziget');
+  let opts='<option value="">-- Nincs csatolva (különálló) --</option>';
+  opts+=pultok.map((p,idx)=>`<option value="pult:${idx}">#${idx+1} pult (${p.subCode}) – ${p.length}×${p.width} mm</option>`).join('');
+  opts+=szigetek.map((s,idx)=>`<option value="sziget:${idx}">#${idx+1} sziget (${s.subCode}) – ${s.length}×${s.width} mm</option>`).join('');
+  sel.innerHTML=opts;
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  else if(pultok.length>0)sel.value='pult:0';
+  else if(szigetek.length>0)sel.value='sziget:0';
+}
+function loadDataFromSheet(sel){
+  document.getElementById('previewTitle').innerText='Adatok betöltése...';
+  fetch(SCRIPT_URL).then(r=>r.json()).then(d=>{
+    appData=d;const sjs=document.getElementById('savedJobsSelect');
+    if(sjs&&d.savedQuotes){const cur=sjs.value;sjs.innerHTML='<option value="">-- Új ajánlat / Válassz mentettet --</option>';Object.keys(d.savedQuotes).sort().reverse().forEach(jn=>sjs.add(new Option(`${jn} (${d.savedQuotes[jn].length} tétel)`,jn)));if(cur&&d.savedQuotes[cur])sjs.value=cur;}
+    if(!d.categories||!d.categories.length){document.getElementById('previewTitle').innerText='Nincsenek kategóriák!';}
+    else{updateCategories();if(sel){document.getElementById('stoneType').value=sel;updateStonePreview()}}
+  }).catch(e=>{document.getElementById('previewTitle').innerText='Kapcsolódási hiba: '+e;});
+}
+function loadSavedQuote(jobNum){
+  const st=document.getElementById('status');
+  if(!jobNum||!appData.savedQuotes||!appData.savedQuotes[jobNum]){itemsList.length=0;editIndex=-1;document.getElementById('jobNumber').value='';renderList();st.innerText='';return;}
+  itemsList=appData.savedQuotes[jobNum].map(it=>{const found=appData.stoneTypes.find(t=>t.manufacturer.toLowerCase()===it.manufacturer.toLowerCase()&&t.name===it.stoneType);return{itemType:'pult',parentRef:'',parentPultIdx:-1,attachSide:'left',attachOffset:300,backPolish:false,backPolishWidth:100,bsHoles:[],...it,cutouts:(it.cutouts||[]).map(c=>({...c})),imgData:found?found.imageUrl:''};});
+  editIndex=-1;const b=document.getElementById('addBtn');b.innerText='+ Elem hozzáadása a listához';b.classList.remove('btn-edit-mode');
+  document.getElementById('jobNumber').value=jobNum;renderList();if(itemsList.length)editItem(0);
+  st.style.color='#2563eb';st.innerText=`"${jobNum}" betöltve (${itemsList.length} tétel). Módosítás után kattints a Mentés gombra!`;
+}
+function updateCategories(){
+  const m=document.getElementById('manufacturer').value.toLowerCase(),t=document.getElementById('thickness').value,cs=document.getElementById('category');
+  cs.innerHTML='';const pk='price'+t,fl=appData.categories.filter(c=>c.manufacturer.toLowerCase()===m&&Reflect.get(c,pk)>0);
+  if(!fl.length)cs.add(new Option('Nincs elérhető kategória',''));else fl.forEach(c=>{const p=Reflect.get(c,pk),o=new Option(c.category,c.category);o.dataset.price=p;cs.add(o)});
+  updateStoneTypes();
+}
+function populateAllStoneOptions(){
+  const dl=document.getElementById('stoneTypeList');dl.innerHTML='';
+  appData.stoneTypes.forEach(t=>{const o=document.createElement('option');o.value=t.name;o.label=`${t.manufacturer} – ${t.category}`;dl.appendChild(o);});
+}
+function updateStoneTypes(){
+  const m=document.getElementById('manufacturer').value.toLowerCase(),c=document.getElementById('category').value;
+  const ts=document.getElementById('stoneType'),dl=document.getElementById('stoneTypeList');
+  dl.innerHTML='';const fl=appData.stoneTypes.filter(t=>t.manufacturer.toLowerCase()===m&&t.category===c);
+  fl.forEach(t=>{const o=document.createElement('option');o.value=t.name;dl.appendChild(o);});
+  ts.value=fl.length?fl[0].name:'';ts.placeholder=fl.length?'Írd be vagy válassz...':'Nincs rögzített kő típus';
+  updateStonePreview();
+}
+function onStoneInput(){
+  const val=document.getElementById('stoneType').value.trim();
+  if(!val){populateAllStoneOptions();updateStonePreview();return;}
+  const exact=appData.stoneTypes.find(t=>t.name.toLowerCase()===val.toLowerCase());
+  if(exact){
+    const mEl=document.getElementById('manufacturer');
+    if(mEl.value.toLowerCase()!==exact.manufacturer.toLowerCase()){mEl.value=exact.manufacturer;updateCategories();}
+    const cEl=document.getElementById('category');
+    if(cEl.value!==exact.category){cEl.value=exact.category;}
+    document.getElementById('stoneType').value=exact.name;
+  }
+  updateStonePreview();
+}
+function updateStonePreview(){
+  const m=document.getElementById('manufacturer').value,c=document.getElementById('category').value,val=document.getElementById('stoneType').value.trim();
+  const found=appData.stoneTypes.find(t=>t.manufacturer.toLowerCase()===m.toLowerCase()&&t.category===c&&t.name.toLowerCase()===val.toLowerCase())||appData.stoneTypes.find(t=>t.name.toLowerCase()===val.toLowerCase());
+  if(found){document.getElementById('previewTitle').innerText=`${found.manufacturer} – ${found.name}`;document.getElementById('stoneImg').src=found.imageUrl||'https://placeholder.com';}
+  else if(val){document.getElementById('previewTitle').innerText=`${m} – ${val}`;document.getElementById('stoneImg').src='https://placeholder.com';}
+  else{document.getElementById('previewTitle').innerText='Nincs kiválasztott kő';document.getElementById('stoneImg').src='https://placeholder.com';}
+  calculate();
+}
+
+function addCutout(){currentCutouts.push({w:560,d:480,x:200+currentCutouts.length*650,y:60});renderCutouts();calculate();}
+function removeCutout(i){currentCutouts.splice(i,1);renderCutouts();calculate();}
+function updateCutoutVal(i,key,val){Reflect.set(currentCutouts[i],key,Number(val)||0);updateCutoutInfoText(i);calculate();}
+function updateCutoutInfoText(i){const el=document.getElementById('cutInfo_'+i);if(!el)return;const L=Number(document.getElementById('length').value)||0,B=Number(document.getElementById('width').value)||0,c=currentCutouts[i],back=Math.max(0,B-c.y-c.d),right=Math.max(0,L-c.x-c.w),mx=Math.max(c.w,c.d);el.innerText=`Hátulról: ${back} mm | Jobbról: ${right} mm (${mx<=600?'<=600mm':'>600mm'})`;}
+function renderCutouts(){const box=document.getElementById('cutoutsContainer');if(!currentCutouts.length){box.innerHTML='<div style="font-size:.82rem;color:#64748b">Nincs hozzáadott kivágás. Kattints a gombra új nyílás felvételéhez.</div>';return;}box.innerHTML=currentCutouts.map((c,i)=>`<div class="cut-card"><div class="cut-card-hdr"><span>${i+1}. kivágás – <span id="cutInfo_${i}" style="color:#2563eb;font-weight:600"></span></span><button type="button" class="btn-sm btn-del" onclick="removeCutout(${i})">✕ Törlés</button></div><div class="grid" style="margin-bottom:0"><div class="form-group"><label>Szélesség X (mm)</label><input type="number" value="${c.w}" min="0" oninput="updateCutoutVal(${i},'w',this.value)"></div><div class="form-group"><label>Mélység Y (mm)</label><input type="number" value="${c.d}" min="0" oninput="updateCutoutVal(${i},'d',this.value)"></div><div class="form-group"><label>Balról (mm)</label><input type="number" value="${c.x}" min="0" oninput="updateCutoutVal(${i},'x',this.value)"></div><div class="form-group"><label>Elölről (mm)</label><input type="number" value="${c.y}" min="0" oninput="updateCutoutVal(${i},'y',this.value)"></div></div></div>`).join('');currentCutouts.forEach((_,i)=>updateCutoutInfoText(i));}
+function addBacksplashHole(){currentBsHoles.push({count:1,dir:'horizontal',spacing:71,size:'large',x:300,y:150});renderBsHoles();calculate();}
+function removeBsHole(i){currentBsHoles.splice(i,1);renderBsHoles();calculate();}
+function updateBsHoleVal(i,key,val){const v=(key==='dir'||key==='size')?val:(Number(val)||0);Reflect.set(currentBsHoles[i],key,v);updateBsHoleInfoText(i);calculate();}
+function updateBsHoleInfoText(i){const el=document.getElementById('bsHoleInfo_'+i);if(!el)return;const L=Number(document.getElementById('length').value)||0,H=Number(document.getElementById('width').value)||0,h=currentBsHoles[i],span=(Math.max(1,h.count)-1)*(h.spacing||71),endX=h.dir==='horizontal'?h.x+span:h.x,endY=h.dir==='vertical'?h.y+span:h.y;el.innerText=`Utolsó furat közepe: Jobbról ${Math.max(0,L-endX)} mm | Felülről ${Math.max(0,H-endY)} mm`;}
+function renderBsHoles(){const box=document.getElementById('bsHolesContainer');if(!currentBsHoles.length){box.innerHTML='<div style="font-size:.82rem;color:#64748b">Nincs hozzáadott pozicionált furat.</div>';return;}box.innerHTML=currentBsHoles.map((h,i)=>`<div class="cut-card" style="border-color:#bae6fd"><div class="cut-card-hdr"><span>${i+1}. furatcsoport – <span id="bsHoleInfo_${i}" style="color:#0284c7;font-weight:600"></span></span><button type="button" class="btn-sm btn-del" onclick="removeBsHole(${i})">✕ Törlés</button></div><div class="grid" style="margin-bottom:0"><div class="form-group"><label>Darabszám (db)</label><input type="number" value="${h.count}" min="1" max="10" oninput="updateBsHoleVal(${i},'count',this.value)"></div><div class="form-group"><label>Elhelyezkedés</label><select onchange="updateBsHoleVal(${i},'dir',this.value)"><option value="horizontal" ${h.dir==='horizontal'?'selected':''}>Vízszintes</option><option value="vertical" ${h.dir==='vertical'?'selected':''}>Függőleges</option></select></div><div class="form-group"><label>Osztástávolság (mm)</label><input type="number" value="${h.spacing}" min="10" oninput="updateBsHoleVal(${i},'spacing',this.value)"></div><div class="form-group"><label>Furat mérete</label><select onchange="updateBsHoleVal(${i},'size',this.value)"><option value="small" ${h.size==='small'?'selected':''}>< 50 mm</option><option value="large" ${h.size==='large'?'selected':''}>50–80 mm (konnektor)</option></select></div><div class="form-group"><label>1. furat balról (mm)</label><input type="number" value="${h.x}" min="0" oninput="updateBsHoleVal(${i},'x',this.value)"></div><div class="form-group"><label>1. furat alulról (mm)</label><input type="number" value="${h.y}" min="0" oninput="updateBsHoleVal(${i},'y',this.value)"></div></div></div>`).join('');currentBsHoles.forEach((_,i)=>updateBsHoleInfoText(i));}
+function getExpandedBsHoles(groups){const out=[];(groups||[]).forEach(g=>{const cnt=Math.max(1,Number(g.count)||1),sp=Number(g.spacing)||71,r=(g.size==='small'?18:34);for(let k=0;k<cnt;k++){out.push({x:(Number(g.x)||0)+(g.dir==='horizontal'?k*sp:0),y:(Number(g.y)||0)+(g.dir==='vertical'?k*sp:0),r,size:g.size});}});return out;}
+function calculate(){
+  const cs=document.getElementById('category'),so=cs.options.item(cs.selectedIndex),m2=so&&so.dataset.price?Number(so.dataset.price):0;
+  const ts=document.getElementById('stoneType'),mVal=document.getElementById('manufacturer').value,foundSt=appData.stoneTypes.find(t=>t.manufacturer.toLowerCase()===mVal.toLowerCase()&&t.category===cs.value&&t.name.toLowerCase()===ts.value.trim().toLowerCase()),itemType=document.getElementById('itemType').value;
+  const parentRef=(itemType==='hatfal'||itemType==='lefutó')?document.getElementById('parentPultSelect').value:'';
+  const parentPultIdx=parentRef.startsWith('pult:')?Number(parentRef.split(':')[1]):-1;
+  const attachSide=(itemType==='hatfal'||itemType==='lefutó')?document.getElementById('attachSide').value:'left';
+  const attachOffset=(itemType==='hatfal')?(Number(document.getElementById('attachOffset').value)||0):0;
+  const backPolish=((itemType==='lefutó'||itemType==='sziget')&&document.getElementById('backPolish').checked),backPolishWidth=backPolish?(Number(document.getElementById('backPolishWidth').value)||0):0;
+  const th=Number(document.getElementById('thickness').value)||0,l=Number(document.getElementById('length').value)||0,w=Number(document.getElementById('width').value)||0;
+  const area=(l*w)/1e6,weight=area*th*(appData.fees.density||2.5);
+  const eL1=document.getElementById('edgeL1').checked,eL2=document.getElementById('edgeL2').checked,eW1=document.getElementById('edgeW1').checked,eW2=document.getElementById('edgeW2').checked;
+  let em=0;if(eL1)em+=l;if(eL2)em+=l;if(eW1)em+=w;if(eW2)em+=w;
+  const efm=em/1000;let totCS=0,totCL=0;currentCutouts.forEach((_,i)=>updateCutoutInfoText(i));
+  currentCutouts.forEach(c=>{if(c.w>0&&c.d>0){if(Math.max(c.w,c.d)<=600)totCS++;else totCL++;}});
+  let bsSmall=0,bsLarge=0;
+  if(itemType==='hatfal'){currentBsHoles.forEach((_,i)=>updateBsHoleInfoText(i));currentBsHoles.forEach(g=>{const cnt=Math.max(1,Number(g.count)||1);if(g.size==='small')bsSmall+=cnt;else bsLarge+=cnt;});}
+  const hS=(Number(document.getElementById('holeSmall').value)||0)+bsSmall,hL=(Number(document.getElementById('holeLarge').value)||0)+bsLarge;
+  const isL=area>=1.9,pp=area>0?(isL?appData.fees.packLarge:appData.fees.packSmall):0,pt=area>0?(isL?'>= 1,9 m²':'< 1,9 m²'):'-';
+  const polishArea=(l*backPolishWidth)/1e6,polishCost=backPolish?(polishArea*(Number(appData.fees.backPolishPrice)||0)):0;
+  const mult=1+((Number(appData.fees.markupPercent)||0)/100);
+  const baseTot=(area*m2)+(efm*(appData.fees.edgePrice||0))+(totCS*(appData.fees.cutoutSmall||0))+(totCL*(appData.fees.cutoutLarge||0))+(hS*(appData.fees.holeSmall||0))+(hL*(appData.fees.holeLarge||0))+(pp||0)+polishCost;
+  const tot=Math.round((baseTot*mult)*100)/100;
+  document.getElementById('dispArea').innerText=area.toFixed(2)+' m²';document.getElementById('dispWeight').innerText=weight.toFixed(1)+' kg';
+  document.getElementById('dispEdge').innerText=efm.toFixed(2)+' fm';document.getElementById('dispPack').innerText=pt;document.getElementById('dispTotal').innerText=formatEur(tot);
+  currentCalc={jobNumber:document.getElementById('jobNumber').value.trim(),itemType,parentRef,parentPultIdx,attachSide,attachOffset,backPolish,backPolishWidth,subCode:document.getElementById('subCode').value,manufacturer:mVal,category:cs.value,stoneType:ts.value.trim(),imgData:foundSt&&foundSt.imageUrl?foundSt.imageUrl:'',thickness:th,length:l,width:w,area:Number(area.toFixed(3)),weight:Number(weight.toFixed(1)),edgeLength:Number(efm.toFixed(2)),eL1,eL2,eW1,eW2,cutouts:currentCutouts.map(c=>({...c})),bsHoles:itemType==='hatfal'?currentBsHoles.map(h=>({...h})):[],cutoutSmall:totCS,cutoutLarge:totCL,holeSmall:hS,holeLarge:hL,packagingText:pt,totalPrice:tot};
+}
+function drawIsoThumb(cv,item){
+  if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const L=Math.max(item.length,200),B=Math.max(item.width,200),T=item.thickness*2.5,sc=Math.min((W*0.52)/L,(H*0.48)/B);
+  const vx={x:sc*0.86,y:sc*0.36},vz={x:-sc*0.72,y:sc*0.42},th=Math.max(5,T*sc);
+  const ox=(W-(L*vx.x+B*Math.abs(vz.x)))/2+B*Math.abs(vz.x),oy=(H-(L*vx.y+B*vz.y+th))/2+2;
+  const pt=(x,z,y)=>({x:ox+x*vx.x+z*vz.x,y:oy+x*vx.y+z*vz.y+y});
+  const p0=pt(0,0,0),p1=pt(L,0,0),p2=pt(L,B,0),p3=pt(0,B,0),b1=pt(L,0,th),b2=pt(L,B,th),b3=pt(0,B,th);
+  ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.moveTo(p3.x,p3.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(b2.x,b2.y);ctx.lineTo(b3.x,b3.y);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#94a3b8';ctx.beginPath();ctx.moveTo(p2.x,p2.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(b1.x,b1.y);ctx.lineTo(b2.x,b2.y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.closePath();
+  const validCuts=(item.cutouts||[]).filter(c=>c.w>0&&c.d>0&&c.w<L&&c.d<B);
+  validCuts.forEach(c=>{const cx=Math.min(c.x,L-c.w),cz=Math.max(0,B-c.y-c.d),c0=pt(cx,cz,0),c1=pt(cx+c.w,cz,0),c2=pt(cx+c.w,cz+c.d,0),c3=pt(cx,cz+c.d,0);ctx.moveTo(c0.x,c0.y);ctx.lineTo(c3.x,c3.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(c1.x,c1.y);ctx.closePath();});
+  ctx.fillStyle='#e2e8f0';ctx.fill('evenodd');ctx.strokeStyle='#475569';ctx.lineWidth=1;ctx.stroke();
+  validCuts.forEach(c=>{const cx=Math.min(c.x,L-c.w),cz=Math.max(0,B-c.y-c.d),c0=pt(cx,cz,0),c1=pt(cx+c.w,cz,0),c3=pt(cx,cz+c.d,0),cb0=pt(cx,cz,th),cb1=pt(cx+c.w,cz,th),cb3=pt(cx,cz+c.d,th);ctx.fillStyle='#64748b';ctx.beginPath();ctx.moveTo(c0.x,c0.y);ctx.lineTo(c1.x,c1.y);ctx.lineTo(cb1.x,cb1.y);ctx.lineTo(cb0.x,cb0.y);ctx.closePath();ctx.fill();ctx.fillStyle='#475569';ctx.beginPath();ctx.moveTo(c0.x,c0.y);ctx.lineTo(c3.x,c3.y);ctx.lineTo(cb3.x,cb3.y);ctx.lineTo(cb0.x,cb0.y);ctx.closePath();ctx.fill();});
+  getExpandedBsHoles(item.bsHoles).forEach(h=>{if(h.x>0&&h.x<L&&h.y>0&&h.y<B){const cz=B-h.y;ctx.beginPath();for(let a=0;a<=16;a++){const ang=(a/16)*Math.PI*2,p=pt(h.x+Math.cos(ang)*h.r,cz+Math.sin(ang)*h.r,0);if(a===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.closePath();ctx.fillStyle='#1e293b';ctx.fill();ctx.strokeStyle='#0284c7';ctx.lineWidth=1;ctx.stroke();}});
+  ctx.lineWidth=2.5;ctx.strokeStyle='#2563eb';
+  if(item.eL1){ctx.beginPath();ctx.moveTo(p3.x,p3.y);ctx.lineTo(p2.x,p2.y);ctx.stroke()}
+  if(item.eL2){ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke()}
+  if(item.eW1){ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p3.x,p3.y);ctx.stroke()}
+  if(item.eW2){ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke()}
+}
+function drawAssemblyThumb(){
+  const cv=document.getElementById('assemblyThumb');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const hasMain=itemsList.some(x=>(x.itemType||'pult')==='pult'||x.itemType==='sziget');
+  if(!hasMain){ctx.fillStyle='#94a3b8';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText('Teljes 3D összeállítás',W/2,H/2+6);ctx.textAlign='left';return;}
+  const mode=document.getElementById('assemblyType').value,mainIdx=Number(document.getElementById('mainSlabSelect').value)||0;
+  const boxes=buildFull3dBoxes(itemsList,mode,mainIdx);
+  let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,minY=Infinity,maxY=-Infinity;
+  boxes.forEach(b=>{minX=Math.min(minX,b.x0);maxX=Math.max(maxX,b.x1);minZ=Math.min(minZ,b.z0);maxZ=Math.max(maxZ,b.z1);minY=Math.min(minY,b.y0);maxY=Math.max(maxY,b.y1);});
+  const totX=Math.max(maxX-minX,200),totZ=Math.max(maxZ-minZ,200),totY=Math.max(maxY-minY,50),vx={x:0.86,y:0.36},vz={x:-0.72,y:0.42};
+  const isoW=totX*vx.x+totZ*Math.abs(vz.x),isoH=totX*vx.y+totZ*vz.y+totY*0.75,sc=Math.min((W*0.80)/isoW,(H*0.78)/isoH);
+  const ox=(W-isoW*sc)/2+(maxZ-minZ)*Math.abs(vz.x)*sc-minX*vx.x*sc,oy=(H-isoH*sc)/2+maxY*sc*0.75-minX*vx.y*sc-minZ*vz.y*sc+4;
+  const pt=(x,y,z)=>({x:ox+(x*vx.x+z*vz.x)*sc,y:oy+(x*vx.y+z*vz.y-y*0.75)*sc});
+  boxes.sort((a,b)=>(a.x0+a.z0+a.y0*0.2)-(b.x0+b.z0+a.y0*0.2));
+  boxes.forEach(b=>{
+    const t0=pt(b.x0,b.y1,b.z0),t1=pt(b.x1,b.y1,b.z0),t2=pt(b.x1,b.y1,b.z1),t3=pt(b.x0,b.y1,b.z1);
+    const b0=pt(b.x0,b.y0,b.z0),b1=pt(b.x1,b.y0,b.z0),b2=pt(b.x1,b.y0,b.z1),b3=pt(b.x0,b.y0,b.z1);
+    ctx.fillStyle=b.kind==='hatfal'?'#bae6fd':(b.kind==='lefutó'?'#ddd6fe':(b.role==='Sziget'?'#fed7aa':'#cbd5e1'));
+    ctx.beginPath();ctx.moveTo(t3.x,t3.y);ctx.lineTo(t2.x,t2.y);ctx.lineTo(b2.x,b2.y);ctx.lineTo(b3.x,b3.y);ctx.closePath();ctx.fill();ctx.strokeStyle='#334155';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.fillStyle=b.kind==='hatfal'?'#7dd3fc':(b.kind==='lefutó'?'#c4b5fd':(b.role==='Sziget'?'#fdba74':'#94a3b8'));
+    ctx.beginPath();ctx.moveTo(t2.x,t2.y);ctx.lineTo(t1.x,t1.y);ctx.lineTo(b1.x,b1.y);ctx.lineTo(b2.x,b2.y);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(t0.x,t0.y);ctx.lineTo(t1.x,t1.y);ctx.lineTo(t2.x,t2.y);ctx.lineTo(t3.x,t3.y);ctx.closePath();
+    (b.cuts||[]).forEach(c=>{const c0=pt(c.x0,b.y1,c.z0),c1=pt(c.x1,b.y1,c.z0),c2=pt(c.x1,b.y1,c.z1),c3=pt(c.x0,b.y1,c.z1);ctx.moveTo(c0.x,c0.y);ctx.lineTo(c3.x,c3.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(c1.x,c1.y);ctx.closePath();});
+    ctx.fillStyle=b.kind==='hatfal'?'#e0f2fe':(b.kind==='lefutó'?'#ede9fe':(b.role==='Sziget'?'#ffedd5':(b.role==='Főpult'?'#dbeafe':'#e2e8f0')));
+    ctx.fill('evenodd');ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle='#2563eb';
+    if(b.edges.eF){ctx.beginPath();ctx.moveTo(t3.x,t3.y);ctx.lineTo(t2.x,t2.y);ctx.stroke()}
+    if(b.edges.eB){ctx.beginPath();ctx.moveTo(t0.x,t0.y);ctx.lineTo(t1.x,t1.y);ctx.stroke()}
+    if(b.edges.eL){ctx.beginPath();ctx.moveTo(t0.x,t0.y);ctx.lineTo(t3.x,t3.y);ctx.stroke()}
+    if(b.edges.eR){ctx.beginPath();ctx.moveTo(t1.x,t1.y);ctx.lineTo(t2.x,t2.y);ctx.stroke()}
+  });
+}
+function updateAssemblyPreview(){drawAssemblyThumb();}
+function toggleItemSelect(idx,chk){if(chk)selectedIndices.add(idx);else selectedIndices.delete(idx);updateSelectedBadge();}
+function toggleGroupSelect(type,chk){itemsList.forEach((x,i)=>{if((x.itemType||'pult')===type){if(chk)selectedIndices.add(i);else selectedIndices.delete(i);}});renderList();}
+function updateSelectedBadge(){const el=document.getElementById('selectedCountBadge');if(el)el.innerText=selectedIndices.size+' kijelölve';}
+function recalcItemPrice(it){
+  const catObj=appData.categories.find(c=>c.manufacturer.toLowerCase()===it.manufacturer.toLowerCase()&&c.category===it.category);
+  const m2=catObj?(Number(Reflect.get(catObj,'price'+it.thickness))||0):0,area=(it.length*it.width)/1e6;
+  const isL=area>=1.9,pp=area>0?(isL?appData.fees.packLarge:appData.fees.packSmall):0;
+  const polishArea=((it.itemType==='lefutó'||it.itemType==='sziget')&&it.backPolish)?((it.length*(Number(it.backPolishWidth)||0))/1e6):0;
+  const polishCost=polishArea*(Number(appData.fees.backPolishPrice)||0),mult=1+((Number(appData.fees.markupPercent)||0)/100);
+  const baseTot=(area*m2)+(it.edgeLength*(appData.fees.edgePrice||0))+(it.cutoutSmall*(appData.fees.cutoutSmall||0))+(it.cutoutLarge*(appData.fees.cutoutLarge||0))+(it.holeSmall*(appData.fees.holeSmall||0))+(it.holeLarge*(appData.fees.holeLarge||0))+(pp||0)+polishCost;
+  it.totalPrice=Math.round((baseTot*mult)*100)/100;
+}
+function applyBulkStoneChange(){
+  const st=document.getElementById('status');
+  if(!itemsList.length){st.style.color='#dc2626';st.innerText='Nincs hozzáadott kő a listában!';return;}
+  const mode=document.getElementById('bulkTargetMode').value;
+  if(mode==='selected'&&selectedIndices.size===0){st.style.color='#dc2626';st.innerText='Jelölj ki legalább egy tételt!';return;}
+  const val=document.getElementById('bulkStoneInput').value.trim();
+  const found=appData.stoneTypes.find(t=>t.name.toLowerCase()===val.toLowerCase());
+  if(!found){st.style.color='#dc2626';st.innerText='Válassz egy érvényes követ a listából!';return;}
+  let changed=0;
+  itemsList.forEach((it,idx)=>{if(mode==='all'||selectedIndices.has(idx)){it.manufacturer=found.manufacturer;it.category=found.category;it.stoneType=found.name;it.imgData=found.imageUrl||'';recalcItemPrice(it);changed++;}});
+  st.style.color='#16a34a';st.innerText=`${changed} tétel köve lecserélve (${found.manufacturer} – ${found.name})!`;renderList();
+}
+function saveItemToList(){
+  calculate();const st=document.getElementById('status');
+  if(!currentCalc.jobNumber){st.style.color='#dc2626';st.innerText='Add meg a munkaszámot!';return}
+  if(!currentCalc.category){st.style.color='#dc2626';st.innerText='Válassz kategóriát!';return}
+  if(!currentCalc.stoneType){currentCalc.stoneType='(Nincs megadva)';}
+  if(editIndex>-1){
+    itemsList.splice(editIndex,1,{...currentCalc});editIndex=-1;
+    const b=document.getElementById('addBtn');b.innerText='+ Elem hozzáadása a listához';b.classList.remove('btn-edit-mode');
+  }else{
+    itemsList.push({...currentCalc});
+    if(currentCalc.itemType==='sziget'){
+      const szIdx=itemsList.filter(x=>x.itemType==='sziget').length-1,pRef='sziget:'+szIdx;
+      const legMode=document.getElementById('szigetLegMode').value,legH=Number(document.getElementById('szigetLegHeight').value)||900;
+      const makeChild=(type,L,W,side,off)=>{
+        const area=(L*W)/1e6,weight=area*currentCalc.thickness*(appData.fees.density||2.5);
+        const child={...currentCalc,itemType:type,parentRef:pRef,parentPultIdx:-1,attachSide:side,attachOffset:off||0,backPolish:false,backPolishWidth:0,length:L,width:W,area:Number(area.toFixed(3)),weight:Number(weight.toFixed(1)),edgeLength:0,eL1:false,eL2:false,eW1:false,eW2:false,cutouts:[],bsHoles:[],cutoutSmall:0,cutoutLarge:0,holeSmall:0,holeLarge:0,packagingText:area>=1.9?'>= 1,9 m²':'< 1,9 m²',totalPrice:0};
+        recalcItemPrice(child);itemsList.push(child);
+      };
+      if(legMode==='left'||legMode==='both')makeChild('lefutó',legH,currentCalc.width,'left',0);
+      if(legMode==='right'||legMode==='both')makeChild('lefutó',legH,currentCalc.width,'right',0);
+      if(document.getElementById('szigetBeuloChk').checked){
+        const bH=Number(document.getElementById('szigetBeuloHeight').value)||880;
+        const bOff=Number(document.getElementById('szigetBeuloOffset').value)||0;
+        makeChild('hatfal',currentCalc.length,bH,'under',bOff);
+      }
+    }
+  }
+  st.innerText='';renderList();
+}
+function editItem(idx){
+  const item=itemsList[idx];editIndex=idx;
+  const bsCount=(item.itemType==='hatfal'&&item.bsHoles)?item.bsHoles.reduce((s,g)=>s+(Math.max(1,Number(g.count)||1)),0):0;
+  const bsSmall=(item.itemType==='hatfal'&&item.bsHoles)?item.bsHoles.filter(g=>g.size==='small').reduce((s,g)=>s+(Math.max(1,Number(g.count)||1)),0):0;
+  const bsLarge=bsCount-bsSmall;
+  document.getElementById('jobNumber').value=item.jobNumber;document.getElementById('itemType').value=item.itemType||'pult';onItemTypeChange();
+  const ref=item.parentRef||(Number(item.parentPultIdx)>=0?'pult:'+item.parentPultIdx:'');document.getElementById('parentPultSelect').value=ref;
+  document.getElementById('attachSide').value=item.attachSide||(item.itemType==='hatfal'?'top':'left');document.getElementById('attachOffset').value=(item.attachOffset!==undefined?item.attachOffset:300);
+  document.getElementById('backPolish').checked=!!item.backPolish;onBackPolishToggle();document.getElementById('backPolishWidth').value=item.backPolishWidth||100;
+  document.getElementById('subCode').value=item.subCode;document.getElementById('manufacturer').value=item.manufacturer;document.getElementById('thickness').value=item.thickness;
+  updateCategories();document.getElementById('category').value=item.category;updateStoneTypes();document.getElementById('stoneType').value=item.stoneType;updateStonePreview();
+  document.getElementById('length').value=item.length;document.getElementById('width').value=item.width;
+  document.getElementById('edgeL1').checked=item.eL1;document.getElementById('edgeL2').checked=item.eL2;document.getElementById('edgeW1').checked=item.eW1;document.getElementById('edgeW2').checked=item.eW2;
+  currentCutouts=(item.cutouts||[]).map(c=>({...c}));renderCutouts();
+  currentBsHoles=(item.bsHoles||[]).map(h=>({...h}));renderBsHoles();
+  document.getElementById('holeSmall').value=Math.max(0,(item.holeSmall||0)-bsSmall);document.getElementById('holeLarge').value=Math.max(0,(item.holeLarge||0)-bsLarge);
+  calculate();const b=document.getElementById('addBtn');b.innerText='✓ Módosítás mentése a listában';b.classList.add('btn-edit-mode');renderList();window.scrollTo({top:0,behavior:'smooth'});
+}
+function removeItem(idx){if(editIndex===idx){editIndex=-1;const b=document.getElementById('addBtn');b.innerText='+ Elem hozzáadása a listához';b.classList.remove('btn-edit-mode')}itemsList.splice(idx,1);renderList();}
+function renderList(){
+  const tp=document.getElementById('totalsPanel'),ms=document.getElementById('mainSlabSelect'),prevMain=Number(ms.value)||0;
+  document.getElementById('itemCount').innerText=itemsList.length+' db';
+  selectedIndices=new Set([...selectedIndices].filter(i=>i>=0&&i<itemsList.length));updateSelectedBadge();
+  const pultok=itemsList.map((x,i)=>({x,i})).filter(o=>(o.x.itemType||'pult')==='pult');
+  const hatfalak=itemsList.map((x,i)=>({x,i})).filter(o=>o.x.itemType==='hatfal');
+  const lefutok=itemsList.map((x,i)=>({x,i})).filter(o=>o.x.itemType==='lefutó');
+  const szigetek=itemsList.map((x,i)=>({x,i})).filter(o=>o.x.itemType==='sziget');
+  document.getElementById('cntPult').innerText=pultok.length+' db';document.getElementById('cntHatfal').innerText=hatfalak.length+' db';document.getElementById('cntLefuto').innerText=lefutok.length+' db';document.getElementById('cntSziget').innerText=szigetek.length+' db';
+  document.getElementById('chkAllPult').checked=pultok.length>0&&pultok.every(o=>selectedIndices.has(o.i));
+  document.getElementById('chkAllHatfal').checked=hatfalak.length>0&&hatfalak.every(o=>selectedIndices.has(o.i));
+  document.getElementById('chkAllLefuto').checked=lefutok.length>0&&lefutok.every(o=>selectedIndices.has(o.i));
+  document.getElementById('chkAllSziget').checked=szigetek.length>0&&szigetek.every(o=>selectedIndices.has(o.i));
+  ms.innerHTML=pultok.length?pultok.map((o,k)=>`<option value="${k}">#${k+1} (${o.x.subCode}) – ${o.x.length}×${o.x.width}</option>`).join(''):'<option value="0">#1 pult</option>';
+  if(prevMain<pultok.length)ms.value=prevMain;
+  refreshParentPultDropdown();
+  const makeRows=(arr,emptyTxt,showAttach)=>arr.length?arr.map((o,k)=>{
+    const x=o.x,i=o.i,cutsDesc=(x.cutouts||[]).filter(c=>c.w>0&&c.d>0).map(c=>`${c.w}×${c.d}`).join(', ');
+    const bsDesc=(x.bsHoles||[]).map(g=>`${g.count}db (${g.dir==='horizontal'?'vízsz.':'függ.'})`).join(', ');
+    const polTxt=x.backPolish?`<br><small style="color:#7c3aed;font-weight:600">+ Hátsó polír (${x.backPolishWidth||0} mm)</small>`:'';
+    let attTxt='';
+    if(showAttach){
+      const ref=x.parentRef||(Number(x.parentPultIdx)>=0?'pult:'+x.parentPultIdx:'');
+      if(ref.startsWith('pult:')&&pultok[Number(ref.split(':')[1])]){const n=Number(ref.split(':')[1])+1,sl=x.itemType==='lefutó'?(x.attachSide==='right'?' jobb széle alatt':' bal széle alatt'):(x.attachSide==='under'?' hátulja alatt':' hátulja felett');attTxt=`<br><small style="color:#16a34a;font-weight:600">↳ #${n} pult${sl}</small>`;}
+      else if(ref.startsWith('sziget:')&&szigetek[Number(ref.split(':')[1])]){const n=Number(ref.split(':')[1])+1,off=Number(x.attachOffset)||0,sl=x.itemType==='lefutó'?(x.attachSide==='right'?' jobb széle alatt':' bal széle alatt'):(x.attachSide==='under'?` beülő hátfal (${off} mm-re)`:' hátulja felett');attTxt=`<br><small style="color:#ea580c;font-weight:600">↳ #${n} sziget${sl}</small>`;}
+      else{attTxt='<br><small style="color:#94a3b8">↳ Különálló</small>';}
+    }
+    return `<tr class="${editIndex===i?'editing-row':''}"><td><input type="checkbox" ${selectedIndices.has(i)?'checked':''} onchange="toggleItemSelect(${i},this.checked)"></td><td><canvas id="iso_${i}" class="iso-thumb" width="176" height="132" onclick="openSingle3d(${i})"></canvas></td><td><b>#${k+1}</b> – ${x.jobNumber}</td><td>${x.subCode}</td><td>${x.manufacturer} ${x.stoneType}<br><small style="color:#64748b">${x.category} (${x.thickness}mm)</small>${polTxt}${attTxt}</td><td>${x.length}×${x.width}</td><td>${x.area.toFixed(2)} m²<br><small>${x.weight} kg</small></td><td>Él: ${x.edgeLength}fm${cutsDesc?'<br><small>Kiv: '+cutsDesc+'</small>':''}${bsDesc?'<br><small style="color:#0284c7">Poz.fur: '+bsDesc+'</small>':''}<br><small>Fur: ${x.holeSmall+x.holeLarge} db</small></td><td><b>${formatEur(x.totalPrice)}</b></td><td><button type="button" class="btn-sm btn-edit" onclick="editItem(${i})">✎</button><button type="button" class="btn-sm btn-del" onclick="removeItem(${i})">✕</button></td></tr>`;
+  }).join(''):`<tr><td colspan="10" style="text-align:center;color:#94a3b8">${emptyTxt}</td></tr>`;
+  document.getElementById('bodyPult').innerHTML=makeRows(pultok,'Nincs hozzáadott pult',false);
+  document.getElementById('bodyHatfal').innerHTML=makeRows(hatfalak,'Nincs hozzáadott hátfal',true);
+  document.getElementById('bodyLefuto').innerHTML=makeRows(lefutok,'Nincs hozzáadott lefutó',true);
+  document.getElementById('bodySziget').innerHTML=makeRows(szigetek,'Nincs hozzáadott sziget',false);
+  itemsList.forEach((x,i)=>drawIsoThumb(document.getElementById('iso_'+i),x));
+  drawAssemblyThumb();
+  if(!itemsList.length){shippingCost=0;grandTotal=0;tp.innerHTML='<div>Összesített súly: <b>0.0 kg</b> | Elemek eladási ára: <b>0,00 €</b></div><div>Automatikus szállítási költség: <b>0,00 €</b></div><div class="grand">Mindösszesen: 0,00 €</div>';return;}
+  let subSum=0,totWeight=0;itemsList.forEach(x=>{subSum+=x.totalPrice;totWeight+=x.weight;});
+  shippingCost=totWeight<100?120:200;grandTotal=Math.round((subSum+shippingCost)*100)/100;
+  tp.innerHTML=`<div>Összesített súly: <b>${totWeight.toFixed(1)} kg</b> | Elemek eladási ára: <b>${formatEur(subSum)}</b></div><div>Automatikus szállítási költség (${totWeight<100?'< 100 kg':'>= 100 kg'}): <b>${formatEur(shippingCost)}</b></div><div class="grand">Mindösszesen: ${formatEur(grandTotal)}</div>`;
+}
+function buildAssemblyPlacements(items,mode,mainIdx){
+  const res=[];if(!items.length)return res;
+  if(mode==='line'||items.length===1){let curX=0;items.forEach((it,idx)=>{res.push({item:it,num:idx+1,role:idx===mainIdx?'Főpult':'',ox:curX,oz:0,rot:0});curX+=it.length+120;});return res;}
+  const mIdx=Math.min(Math.max(0,mainIdx),items.length-1),main=items[mIdx],others=items.map((it,idx)=>({it,num:idx+1})).filter((_,idx)=>idx!==mIdx);
+  res.push({item:main,num:mIdx+1,role:'Főpult',ox:0,oz:0,rot:0});
+  if(mode==='L-right'){const r=others[0];res.push({item:r.it,num:r.num,role:'Jobb szárny',ox:main.length,oz:0,rot:'right'});let extraX=main.length+r.it.width+200;for(let i=1;i<others.length;i++){res.push({item:others[i].it,num:others[i].num,role:'',ox:extraX,oz:0,rot:0});extraX+=others[i].it.length+150;}}
+  else if(mode==='L-left'){const l=others[0];res.push({item:l.it,num:l.num,role:'Bal szárny',ox:-l.it.width,oz:0,rot:'left'});let extraX=main.length+200;for(let i=1;i<others.length;i++){res.push({item:others[i].it,num:others[i].num,role:'',ox:extraX,oz:0,rot:0});extraX+=others[i].it.length+150;}}
+  else if(mode==='U'){const l=others[0];res.push({item:l.it,num:l.num,role:'Bal szárny',ox:-l.it.width,oz:0,rot:'left'});if(others.length>=2){const r=others[1];res.push({item:r.it,num:r.num,role:'Jobb szárny',ox:main.length,oz:0,rot:'right'});let extraX=main.length+r.it.width+200;for(let i=2;i<others.length;i++){res.push({item:others[i].it,num:others[i].num,role:'',ox:extraX,oz:0,rot:0});extraX+=others[i].it.length+150;}}}
+  return res;
+}
+function buildFull3dBoxes(allItems,mode,mainIdx){
+  const pultok=allItems.filter(x=>(x.itemType||'pult')==='pult');
+  const szigetek=allItems.filter(x=>x.itemType==='sziget');
+  const pls=buildAssemblyPlacements(pultok,mode,mainIdx),boxes=[],pultBoxes=[],szigetBoxes=[];
+  let maxZ=0;
+  pls.forEach((pl,pIdx)=>{
+    const it=pl.item,L=Math.max(it.length,100),B=Math.max(it.width,100),T=Math.max(it.thickness,12)*1.6,isRot=(pl.rot==='left'||pl.rot==='right'),dimX=isRot?B:L,dimZ=isRot?L:B,x0=pl.ox,x1=pl.ox+dimX,z0=pl.oz,z1=pl.oz+dimZ;
+    maxZ=Math.max(maxZ,z1);
+    const cuts=(it.cutouts||[]).filter(c=>c.w>0&&c.d>0&&c.w<L&&c.d<B).map(c=>{const cx=Math.min(c.x,L-c.w),cy=Math.min(c.y,B-c.d);if(!isRot)return{x0:x0+cx,x1:x0+cx+c.w,z0:z1-cy-c.d,z1:z1-cy};if(pl.rot==='right')return{x0:x0+cy,x1:x0+cy+c.d,z0:z0+cx,z1:z0+cx+c.w};return{x0:x1-cy-c.d,x1:x1-cy,z0:z0+cx,z1:z0+cx+c.w};});
+    const edges=!isRot?{eF:it.eL1,eB:it.eL2,eL:it.eW1,eR:it.eW2}:(pl.rot==='right'?{eF:it.eW2,eB:it.eW1,eL:it.eL1,eR:it.eL2}:{eF:it.eW2,eB:it.eW1,eL:it.eL2,eR:it.eL1});
+    const flatHoles=(it.bsHoles||[]).length?getExpandedBsHoles(it.bsHoles).map(h=>({x:x0+h.x,z:z1-h.y,r:h.r})):[];
+    const bObj={it,kind:'pult',num:pl.num,role:pl.role,rot:pl.rot,x0,x1,z0,z1,y0:-T/2,y1:T/2,cuts,flatHoles,edges};
+    boxes.push(bObj);pultBoxes[pIdx]=bObj;
+  });
+  let szX=0;const szZ=pultok.length?(maxZ+950):0;
+  szigetek.forEach((it,sIdx)=>{
+    const L=Math.max(it.length,100),B=Math.max(it.width,100),T=Math.max(it.thickness,12)*1.6,x0=szX,x1=szX+L,z0=szZ,z1=szZ+B;
+    const cuts=(it.cutouts||[]).filter(c=>c.w>0&&c.d>0&&c.w<L&&c.d<B).map(c=>{const cx=Math.min(c.x,L-c.w),cy=Math.min(c.y,B-c.d);return{x0:x0+cx,x1:x0+cx+c.w,z0:z1-cy-c.d,z1:z1-cy};});
+    const bObj={it,kind:'pult',num:sIdx+1,role:'Sziget',rot:0,x0,x1,z0,z1,y0:-T/2,y1:T/2,cuts,flatHoles:[],edges:{eF:it.eL1,eB:it.eL2,eL:it.eW1,eR:it.eW2}};
+    boxes.push(bObj);szigetBoxes[sIdx]=bObj;szX+=L+250;
+  });
+  let hCnt=0,lCnt=0;
+  allItems.forEach(it=>{
+    const ref=it.parentRef||(Number(it.parentPultIdx)>=0?'pult:'+it.parentPultIdx:'');
+    const pb=ref.startsWith('pult:')?pultBoxes[Number(ref.split(':')[1])]:(ref.startsWith('sziget:')?szigetBoxes[Number(ref.split(':')[1])]:null);
+    if(!pb)return;
+    if(it.itemType==='hatfal'){
+      hCnt++;const hLen=Math.max(it.length,100),hHei=Math.max(it.width,50),hTh=Math.max(it.thickness,12)*1.6;
+      const isUnder=(it.attachSide==='under');
+      const off=isUnder?(Number(it.attachOffset)||0):0;
+      const y0=isUnder?(pb.y0-hHei):pb.y1,y1=isUnder?pb.y0:(pb.y1+hHei);
+      const rawHoles=getExpandedBsHoles(it.bsHoles);
+      if(!pb.rot){
+        const wallHoles=rawHoles.map(h=>({plane:'z',x:pb.x0+h.x,y:y0+h.y,z0:pb.z0+off,z1:pb.z0+off+hTh,r:h.r}));
+        boxes.push({it,kind:'hatfal',num:hCnt,role:isUnder?'Beülő hátfal':'Hátfal',x0:pb.x0,x1:pb.x0+hLen,z0:pb.z0+off,z1:pb.z0+off+hTh,y0,y1,cuts:[],wallHoles,edges:{eF:it.eL1,eB:false,eL:it.eW1,eR:it.eW2}});
+      }else if(pb.rot==='right'){
+        const wallHoles=rawHoles.map(h=>({plane:'x',z:pb.z0+h.x,y:y0+h.y,x0:pb.x1-hTh,x1:pb.x1,r:h.r}));
+        boxes.push({it,kind:'hatfal',num:hCnt,role:'Hátfal',x0:pb.x1-hTh,x1:pb.x1,z0:pb.z0,z1:pb.z0+hLen,y0,y1,cuts:[],wallHoles,edges:{eF:false,eB:false,eL:it.eL1,eR:false}});
+      }else{
+        const wallHoles=rawHoles.map(h=>({plane:'x',z:pb.z0+h.x,y:y0+h.y,x0:pb.x0,x1:pb.x0+hTh,r:h.r}));
+        boxes.push({it,kind:'hatfal',num:hCnt,role:'Hátfal',x0:pb.x0,x1:pb.x0+hTh,z0:pb.z0,z1:pb.z0+hLen,y0,y1,cuts:[],wallHoles,edges:{eF:false,eB:false,eL:false,eR:it.eL1}});
+      }
+    }else if(it.itemType==='lefutó'){
+      lCnt++;const lDep=Math.max(it.width,100),lHei=Math.max(it.length,100),lTh=Math.max(it.thickness,12)*1.6,isR=(it.attachSide==='right');
+      if(!pb.rot){const lx0=isR?(pb.x1-lTh):pb.x0;boxes.push({it,kind:'lefutó',num:lCnt,role:'Lefutó',x0:lx0,x1:lx0+lTh,z0:pb.z1-lDep,z1:pb.z1,y0:pb.y0-lHei,y1:pb.y0,cuts:[],edges:{eF:it.eL1,eB:it.eL2,eL:false,eR:false}});}
+      else{const lz0=isR?(pb.z1-lTh):pb.z0;boxes.push({it,kind:'lefutó',num:lCnt,role:'Lefutó',x0:pb.x0,x1:pb.x0+lDep,z0:lz0,z1:lz0+lTh,y0:pb.y0-lHei,y1:pb.y0,cuts:[],edges:{eF:false,eB:false,eL:it.eL1,eR:it.eL2}});}
+    }
+  });
+  return boxes;
+}
+let animId=null;
+function drawTexturedQuad(ctx,img,pts,uvs){
+  const tris=[[0,1,2],[0,2,3]];
+  tris.forEach(t=>{
+    const p0=pts[t[0]],p1=pts[t[1]],p2=pts[t[2]],u0=uvs[t[0]],u1=uvs[t[1]],u2=uvs[t[2]];
+    const du1=u1.u-u0.u,dv1=u1.v-u0.v,du2=u2.u-u0.u,dv2=u2.v-u0.v;
+    const det=du1*dv2-du2*dv1;
+    if(Math.abs(det)<1e-6)return;
+    const dx1=p1.x-p0.x,dy1=p1.y-p0.y,dx2=p2.x-p0.x,dy2=p2.y-p0.y;
+    const a=(dx1*dv2-dx2*dv1)/det,b=(dy1*dv2-dy2*dv1)/det;
+    const c=(dx2*du1-dx1*du2)/det,d=(dy2*du1-dy1*du2)/det;
+    const e=p0.x-a*u0.u-c*u0.v,f=p0.y-b*u0.u-d*u0.v;
+    ctx.save();
+    ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.closePath();ctx.clip();
+    ctx.setTransform(a,b,c,d,e,f);
+    ctx.drawImage(img,0,0,img.naturalWidth,img.naturalHeight);
+    ctx.restore();
+  });
+}
+function buildMulti3dScene(wrap,boxes){
+  wrap.innerHTML='';const cv=document.createElement('canvas');cv.width=wrap.clientWidth||900;cv.height=wrap.clientHeight||600;cv.style.width='100%';cv.style.height='100%';cv.style.display='block';wrap.appendChild(cv);
+  const ctx=cv.getContext('2d');let yaw=0.45,pitch=0.65,zoom=1.0,drag=false,px=0,py=0;const texCache={};
+  boxes.forEach(b=>{const d=b.it.imgData;if(d&&d.startsWith('data:')&&!texCache[d]){const im=new Image();im.src=d;texCache[d]=im;}});
+  let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,minY=Infinity,maxY=-Infinity;
+  boxes.forEach(b=>{minX=Math.min(minX,b.x0);maxX=Math.max(maxX,b.x1);minZ=Math.min(minZ,b.z0);maxZ=Math.max(maxZ,b.z1);minY=Math.min(minY,b.y0);maxY=Math.max(maxY,b.y1);});
+  const midX=(minX+maxX)/2,midZ=(minZ+maxZ)/2,midY=(minY+maxY)/2,maxDim=Math.max(maxX-minX,maxZ-minZ,maxY-minY,400);
+  function proj(x,y,z,W,H,sc){const rx=x-midX,ry=y-midY,rz=-(z-midZ),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),x1=rx*cy-rz*sy,z1=rx*sy+rz*cy,y2=ry*cp-z1*sp,z2=ry*sp+z1*cp,f=1000/(1000+z2*sc);return{x:W/2+x1*sc*f,y:H/2-y2*sc*f,z:z2};}
+  function render(){
+    const W=cv.width=wrap.clientWidth||900,H=cv.height=wrap.clientHeight||600;ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);
+    const sc=(Math.min(W,H)*0.58/maxDim)*zoom,polys=[],addF=(pts,uvs,shade,col,hlE,tex)=>{polys.push({pts,uvs,shade,col,hlE,tex,z:(pts[0].z+pts[1].z+pts[2].z+pts[3].z)/4});};
+    boxes.forEach(s=>{
+      const tex=texCache[s.it.imgData]||null,xs=[s.x0,s.x1],zs=[s.z0,s.z1];(s.cuts||[]).forEach(c=>{xs.push(c.x0,c.x1);zs.push(c.z0,c.z1);});
+      const ux=[...new Set(xs)].sort((a,b)=>a-b),uz=[...new Set(zs)].sort((a,b)=>a-b),isHole=(mx,mz)=>(s.cuts||[]).some(c=>mx>c.x0&&mx<c.x1&&mz>c.z0&&mz<c.z1);
+      const baseTop=s.kind==='hatfal'?'#bae6fd':(s.kind==='lefutó'?'#ddd6fe':(s.role==='Sziget'?'#fed7aa':'#e2e8f0'));
+      const sW=Math.max(s.x1-s.x0,1),sD=Math.max(s.z1-s.z0,1),sH=Math.max(s.y1-s.y0,1);
+      const iw=(tex&&tex.complete&&tex.naturalWidth>0)?tex.naturalWidth:100;
+      const ih=(tex&&tex.complete&&tex.naturalHeight>0)?tex.naturalHeight:100;
+      for(let i=0;i<ux.length-1;i++){for(let j=0;j<uz.length-1;j++){
+        const x0=ux[i],x1=ux[i+1],z0=uz[j],z1=uz[j+1],mx=(x0+x1)/2,mz=(z0+z1)/2;if(isHole(mx,mz))continue;
+        const t0=proj(x0,s.y1,z0,W,H,sc),t1=proj(x1,s.y1,z0,W,H,sc),t2=proj(x1,s.y1,z1,W,H,sc),t3=proj(x0,s.y1,z1,W,H,sc);
+        const b0=proj(x0,s.y0,z0,W,H,sc),b1=proj(x1,s.y0,z0,W,H,sc),b2=proj(x1,s.y0,z1,W,H,sc),b3=proj(x0,s.y0,z1,W,H,sc);
+        const u0=((x0-s.x0)/sW)*iw,u1=((x1-s.x0)/sW)*iw,v0=((z0-s.z0)/sD)*ih,v1=((z1-s.z0)/sD)*ih;
+        const uvTop=[{u:u0,v:v0},{u:u1,v:v0},{u:u1,v:v1},{u:u0,v:v1}];
+        const vFB=ih*Math.min(1,sH/sW),vLR=ih*Math.min(1,sH/sD);
+        addF([b0,b1,b2,b3],uvTop,0.45,'#475569',false,tex);
+        addF([t0,t1,t2,t3],uvTop,0.0,baseTop,false,tex);
+        if(j===uz.length-2||isHole(mx,(uz[j+1]+uz[j+2])/2))addF([t3,t2,b2,b3],[{u:u0,v:0},{u:u1,v:0},{u:u1,v:vFB},{u:u0,v:vFB}],0.18,'#94a3b8',j===uz.length-2&&s.edges.eF,tex);
+        if(j===0||isHole(mx,(uz[j-1]+uz[j])/2))addF([t1,t0,b0,b1],[{u:u1,v:0},{u:u0,v:0},{u:u0,v:vFB},{u:u1,v:vFB}],0.28,'#64748b',j===0&&s.edges.eB,tex);
+        if(i===0||isHole((ux[i-1]+ux[i])/2,mz))addF([t0,t3,b3,b0],[{u:v0,v:0},{u:v1,v:0},{u:v1,v:vLR},{u:v0,v:vLR}],0.22,'#94a3b8',i===0&&s.edges.eL,tex);
+        if(i===ux.length-2||isHole((ux[i+1]+ux[i+2])/2,mz))addF([t2,t1,b1,b2],[{u:v1,v:0},{u:v0,v:0},{u:v0,v:vLR},{u:v1,v:vLR}],0.32,'#64748b',i===ux.length-2&&s.edges.eR,tex);
+      }}
+    });
+    polys.sort((a,b)=>b.z-a.z);
+    polys.forEach(p=>{
+      if(p.tex&&p.tex.complete&&p.tex.naturalWidth>0){
+        drawTexturedQuad(ctx,p.tex,p.pts,p.uvs);
+        if(p.shade>0){ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);ctx.lineTo(p.pts[1].x,p.pts[1].y);ctx.lineTo(p.pts[2].x,p.pts[2].y);ctx.lineTo(p.pts[3].x,p.pts[3].y);ctx.closePath();ctx.fillStyle=`rgba(15,23,42,${p.shade})`;ctx.fill();}
+      }else{
+        ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);ctx.lineTo(p.pts[1].x,p.pts[1].y);ctx.lineTo(p.pts[2].x,p.pts[2].y);ctx.lineTo(p.pts[3].x,p.pts[3].y);ctx.closePath();ctx.fillStyle=p.col;ctx.fill();
+      }
+      if(p.hlE){ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);ctx.lineTo(p.pts[1].x,p.pts[1].y);ctx.lineTo(p.pts[2].x,p.pts[2].y);ctx.lineTo(p.pts[3].x,p.pts[3].y);ctx.closePath();ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.stroke();}
+    });
+    boxes.forEach(s=>{
+      const p0=proj(s.x0,s.y1,s.z0,W,H,sc),p1=proj(s.x1,s.y1,s.z0,W,H,sc),p2=proj(s.x1,s.y1,s.z1,W,H,sc),p3=proj(s.x0,s.y1,s.z1,W,H,sc);
+      ctx.strokeStyle='#1e293b';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.closePath();ctx.stroke();
+      if(s.kind==='pult'){ctx.fillStyle=s.role==='Sziget'?'#fb923c':'#38bdf8';ctx.font='bold 12px sans-serif';ctx.fillText(`#${s.num}${s.role?' ['+s.role+']':''}: ${s.it.length}×${s.it.width}`,(p0.x+p2.x)/2-45,(p0.y+p2.y)/2);}
+      (s.cuts||[]).forEach(c=>{const c0=proj(c.x0,s.y1,c.z0,W,H,sc),c1=proj(c.x1,s.y1,c.z0,W,H,sc),c2=proj(c.x1,s.y1,c.z1,W,H,sc),c3=proj(c.x0,s.y1,c.z1,W,H,sc);ctx.strokeStyle='#fbbf24';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(c0.x,c0.y);ctx.lineTo(c1.x,c1.y);ctx.lineTo(c2.x,c2.y);ctx.lineTo(c3.x,c3.y);ctx.closePath();ctx.stroke();});
+      (s.flatHoles||[]).forEach(h=>{if(h.x>s.x0&&h.x<s.x1&&h.z>s.z0&&h.z<s.z1){ctx.beginPath();for(let a=0;a<=20;a++){const ang=(a/20)*Math.PI*2,pt=proj(h.x+Math.cos(ang)*h.r,s.y1+0.5,h.z+Math.sin(ang)*h.r,W,H,sc);if(a===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);}ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();}});
+      (s.wallHoles||[]).forEach(h=>{
+        if(h.plane==='z'&&h.x>s.x0&&h.x<s.x1&&h.y>s.y0&&h.y<s.y1){
+          [h.z0-0.5,h.z1+0.5].forEach(zp=>{ctx.beginPath();for(let a=0;a<=20;a++){const ang=(a/20)*Math.PI*2,pt=proj(h.x+Math.cos(ang)*h.r,h.y+Math.sin(ang)*h.r,zp,W,H,sc);if(a===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);}ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();});
+        }else if(h.plane==='x'&&h.z>s.z0&&h.z<s.z1&&h.y>s.y0&&h.y<s.y1){
+          [h.x0-0.5,h.x1+0.5].forEach(xp=>{ctx.beginPath();for(let a=0;a<=20;a++){const ang=(a/20)*Math.PI*2,pt=proj(xp,h.y+Math.sin(ang)*h.r,h.z+Math.cos(ang)*h.r,W,H,sc);if(a===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);}ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();});
+        }
+      });
+    });
+    animId=requestAnimationFrame(render);
+  }
+  wrap.onmousedown=e=>{drag=true;px=e.clientX;py=e.clientY};window.onmouseup=()=>drag=false;
+  wrap.onmousemove=e=>{if(!drag)return;yaw-=(e.clientX-px)*0.01;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY};
+  wrap.onwheel=e=>{e.preventDefault();zoom=Math.max(0.35,Math.min(2.8,zoom*(e.deltaY>0?0.92:1.08)))};render();
+}
+function openSingle3d(idx){const it=itemsList[idx],bxs=buildFull3dBoxes([{...it,itemType:'pult'}],'line',0),lbl=`Egyedi 3D (#${idx+1}): ${it.manufacturer} ${it.stoneType} (${it.length}×${it.width}×${it.thickness} mm)`;active3dScene={bxs,lbl};document.getElementById('title3d').innerText=lbl;document.getElementById('modal3d').style.display='flex';setTimeout(()=>buildMulti3dScene(document.getElementById('canvas3dWrap'),bxs),30);}
+function openAssembly3d(){const hasMain=itemsList.some(x=>(x.itemType||'pult')==='pult'||x.itemType==='sziget');if(!hasMain){alert('Előbb adj hozzá legalább egy pultot vagy szigetet a listához!');return;}const mode=document.getElementById('assemblyType').value,mainIdx=Number(document.getElementById('mainSlabSelect').value)||0,bxs=buildFull3dBoxes(itemsList,mode,mainIdx),lbl=`Teljes 3D összeállítás (Pultok + Szigetek + Hátfalak + Lefutók)`;active3dScene={bxs,lbl};document.getElementById('title3d').innerText=lbl;document.getElementById('modal3d').style.display='flex';setTimeout(()=>buildMulti3dScene(document.getElementById('canvas3dWrap'),bxs),30);}
+function close3d(){document.getElementById('modal3d').style.display='none';if(animId)cancelAnimationFrame(animId);}
+function open3dInNewWindow(){if(!active3dScene)return;const w=window.open('','_blank','width=1150,height=780');if(!w){alert('A böngésző blokkolta a felugró ablakot!');return}w.document.write(`<!DOCTYPE html><html><head><title>${active3dScene.lbl}</title><style>body{margin:0;background:#0f172a;color:#fff;font-family:sans-serif;overflow:hidden}#bar{position:fixed;top:12px;left:16px;background:rgba(30,41,59,.92);padding:10px 16px;border-radius:8px;z-index:10;font-size:14px}</style></head><body><div id="bar"><b>${active3dScene.lbl}</b> | 🖱️ Bal gomb: forgatás | Görgő: nagyítás</div><div id="w" style="width:100vw;height:100vh"></div><script>let animId=null;const bxs=${JSON.stringify(active3dScene.bxs)};${drawTexturedQuad.toString()};(${buildMulti3dScene.toString()})(document.getElementById('w'),bxs);`+'</'+'script></body></html>');w.document.close();}
+function openAdminModal(){document.getElementById('adminPassInput').value='';document.getElementById('adminLoginErr').innerText='';document.getElementById('adminLoginBox').style.display='block';document.getElementById('adminEditorBox').style.display='none';document.getElementById('adminModal').style.display='flex';}
+function closeAdminModal(){document.getElementById('adminModal').style.display='none';}
+function verifyAdmin(){
+  const p=document.getElementById('adminPassInput').value.trim(),real=String(appData.fees.adminPassword||'admin2026').trim();
+  if(p!==real){document.getElementById('adminLoginErr').innerText='Hibás jelszó!';return;}
+  verifiedAdminPass=p;document.getElementById('adminLoginBox').style.display='none';
+  const ed=document.getElementById('adminEditorBox'),f=appData.fees;
+  const catRows=appData.categories.map((c,i)=>`<tr><td><b>${c.manufacturer}</b></td><td>${c.category}</td><td><input type="number" step="0.01" id="adm_p12_${i}" value="${c.price12}"></td><td><input type="number" step="0.01" id="adm_p20_${i}" value="${c.price20}"></td><td><input type="number" step="0.01" id="adm_p30_${i}" value="${c.price30}"></td></tr>`).join('');
+  ed.innerHTML=`<div class="sub-box" style="background:#fefce8;border-color:#fde047"><div class="sub-box-title" style="color:#854d0e"><span>⚡ Tömeges kőimport & Fájlnév-alapú képfeltöltés</span></div><div class="grid" style="margin-bottom:8px;grid-template-columns:1fr 1fr"><div class="form-group"><label style="color:#854d0e">1. Másold be Excelből (Gyártó [Tab] Kategória [Tab] Kő neve):</label><textarea id="bulkStonesText" rows="4" placeholder="Silestone&#9;Group 1&#9;Blanco Zeus" style="padding:6px;border:1px solid #cbd5e1;border-radius:6px;font-size:.82rem;font-family:monospace"></textarea><button type="button" id="bulkImportBtn" onclick="runBulkStoneImport()" style="margin-top:6px;padding:7px;font-size:.84rem;background:#ca8a04">📥 Táblázat sorok importálása</button><div id="bulkImportStatus" style="margin-top:4px;font-size:.8rem;font-weight:bold"></div></div><div class="form-group"><label style="color:#854d0e">2. Képek tömeges kiválasztása (fájlnév = kő neve):</label><input type="file" id="bulkImagesInput" accept="image/*" multiple style="padding:6px;font-size:.82rem"><button type="button" id="bulkImgBtn" onclick="runBulkImageUpload()" style="margin-top:6px;padding:7px;font-size:.84rem;background:#0284c7">🖼️ Képek automatikus párosítása</button><div id="bulkImgStatus" style="margin-top:4px;font-size:.8rem;font-weight:bold"></div></div></div></div><div class="sub-box" style="background:#f0fdf4;border-color:#86efac"><div class="sub-box-title" style="color:#166534"><span>🪨 Egyedi új kő típus rögzítése / Kép feltöltése</span></div><div class="grid" style="margin-bottom:8px"><div class="form-group"><label>Gyártó</label><select id="adm_stone_mfg" onchange="updateAdminStoneCats()"><option value="Silestone">Silestone</option><option value="DEKTON">DEKTON</option></select></div><div class="form-group"><label>Kategória</label><select id="adm_stone_cat"></select></div><div class="form-group"><label>Kő neve</label><input type="text" id="newStoneName" placeholder="pl. Calacatta Gold"></div><div class="form-group"><label>Kép (JPG/PNG)</label><input type="file" id="stoneImageFile" accept="image/*"></div></div><button type="button" id="uploadBtn" onclick="uploadStone()" style="margin-top:0;background:#0f172a;padding:8px">Kő és kép mentése</button><div id="uploadStatus" style="margin-top:6px;font-size:.85rem;font-weight:bold;text-align:center"></div></div><div class="sub-box" style="background:#f8fafc;border-color:#cbd5e1"><div class="sub-box-title" style="color:#0f172a"><span>📋 Rögzített kövek keresése és módosítása (<span id="admStoneCount">0</span> db)</span></div><input type="text" id="admStoneSearch" placeholder="🔍 Keresés kő névre, gyártóra vagy kategóriára..." oninput="renderAdminStonesTable()" style="width:100%;box-sizing:border-box;margin-bottom:8px"><div id="admStonesStatus" style="font-size:.85rem;font-weight:bold;margin-bottom:6px;text-align:center"></div><div style="overflow-x:auto;max-height:280px;border:1px solid #e2e8f0;border-radius:6px;background:#fff"><table class="admin-tbl" style="margin:0"><thead><tr><th>Kép</th><th>Gyártó</th><th>Kategória</th><th>Kő neve</th><th>Új kép</th><th>Művelet</th></tr></thead><tbody id="admStonesBody"></tbody></table></div></div><div class="sub-box" style="background:#eff6ff;border-color:#93c5fd"><div class="sub-box-title" style="color:#1e3a8a"><span>📈 Eladási árrés / Felár (%) – szállítási költségre nem vonatkozik</span></div><div class="grid" style="margin-bottom:0"><div class="form-group"><label>Felár százalék (% pl. 36 → ×1,36)</label><input type="number" step="0.1" id="adm_markup" value="${f.markupPercent||0}"></div><div class="form-group"><label>Új admin jelszó (üresen hagyva marad a régi)</label><input type="password" id="adm_newpass" placeholder="Új jelszó..."></div></div></div><h4 style="margin:12px 0 6px">Kategóriák alapárai (€/m²)</h4><div style="overflow-x:auto"><table class="admin-tbl"><thead><tr><th>Gyártó</th><th>Kategória</th><th>12 mm</th><th>20 mm</th><th>30 mm</th></tr></thead><tbody>${catRows}</tbody></table></div><h4 style="margin:16px 0 8px">Megmunkálási, polírozási és csomagolási alapdíjak (€)</h4><div class="grid"><div class="form-group"><label>Élmegmunkálás (fm)</label><input type="number" step="0.01" id="adm_edge" value="${f.edgePrice||0}"></div><div class="form-group"><label style="color:#5b21b6">Hátsó polír (€/m²)</label><input type="number" step="0.01" id="adm_polish" value="${f.backPolishPrice||0}"></div><div class="form-group"><label>Kivágás <= 600mm</label><input type="number" step="0.01" id="adm_cs" value="${f.cutoutSmall||0}"></div><div class="form-group"><label>Kivágás > 600mm</label><input type="number" step="0.01" id="adm_cl" value="${f.cutoutLarge||0}"></div><div class="form-group"><label>Furat < 50mm</label><input type="number" step="0.01" id="adm_hs" value="${f.holeSmall||0}"></div><div class="form-group"><label>Furat 50-80mm</label><input type="number" step="0.01" id="adm_hl" value="${f.holeLarge||0}"></div><div class="form-group"><label>Csomagolás < 1,9m²</label><input type="number" step="0.01" id="adm_ps" value="${f.packSmall||0}"></div><div class="form-group"><label>Csomagolás >= 1,9m²</label><input type="number" step="0.01" id="adm_pl" value="${f.packLarge||0}"></div><div class="form-group"><label>Fajsúly (kg/m²/1mm)</label><input type="number" step="0.1" id="adm_dens" value="${f.density||2.5}"></div></div><button type="button" id="admSaveBtn" class="btn-save" onclick="saveAdminSettings()">✓ Módosítások mentése a Google Sheetbe</button><div id="admStatus" style="margin-top:8px;font-weight:bold;text-align:center"></div>`;
+  ed.style.display='block';updateAdminStoneCats();renderAdminStonesTable();
+}
+function runBulkStoneImport(){
+  const txt=document.getElementById('bulkStonesText').value.trim(),st=document.getElementById('bulkImportStatus'),b=document.getElementById('bulkImportBtn');
+  if(!txt){st.style.color='#dc2626';st.innerText='Illessz be legalább egy sort!';return;}
+  const rows=txt.split(/\r?\n/).map(line=>{const parts=line.includes('\t')?line.split('\t'):line.split(';');return{manufacturer:(parts[0]||'').trim(),category:(parts[1]||'').trim(),stoneName:(parts[2]||'').trim()};}).filter(r=>r.manufacturer&&r.category&&r.stoneName);
+  if(!rows.length){st.style.color='#dc2626';st.innerText='Hibás formátum! 3 oszlop kell.';return;}
+  b.disabled=true;st.style.color='#2563eb';st.innerText=`${rows.length} sor importálása...`;
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'bulkImportStones',password:verifiedAdminPass,rows:rows})}).then(r=>r.json()).then(r=>{b.disabled=false;if(r.status==='error'){st.style.color='#dc2626';st.innerText=r.message;return;}st.style.color='#16a34a';st.innerText=r.message;document.getElementById('bulkStonesText').value='';fetch(SCRIPT_URL).then(res=>res.json()).then(d=>{appData=d;updateCategories();renderAdminStonesTable();});}).catch(e=>{b.disabled=false;st.style.color='#dc2626';st.innerText='Hiba: '+e;});
+}
+function resizeFileToBase64(file){
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),ms=1000;let w=img.width,h=img.height;if(w>h){if(w>ms){h*=ms/w;w=ms}}else{if(h>ms){w*=ms/h;h=ms}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);resolve(cv.toDataURL('image/jpeg',.72));};img.onerror=reject;img.src=e.target.result;};r.onerror=reject;r.readAsDataURL(file);});
+}
+async function runBulkImageUpload(){
+  const fi=document.getElementById('bulkImagesInput'),st=document.getElementById('bulkImgStatus'),b=document.getElementById('bulkImgBtn');
+  if(!fi.files||!fi.files.length){st.style.color='#dc2626';st.innerText='Válassz ki legalább egy képfájlt!';return;}
+  b.disabled=true;const files=[...fi.files];let ok=0,miss=[];
+  for(let i=0;i<files.length;i++){
+    const f=files[i],baseName=f.name.replace(/\.[^/.]+$/,'').trim();
+    st.style.color='#2563eb';st.innerText=`Feldolgozás (${i+1}/${files.length}): ${baseName}...`;
+    try{const b64=await resizeFileToBase64(f);const res=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'bulkUploadImageByName',password:verifiedAdminPass,stoneName:baseName,fileData:b64})}).then(r=>r.json());if(res.status==='success')ok++;else miss.push(baseName);}catch(err){miss.push(baseName);}
+  }
+  b.disabled=false;fi.value='';st.style.color=miss.length?'#d97706':'#16a34a';
+  st.innerText=`Kész! Sikeres: ${ok} db.`+(miss.length?` Nem található kő: ${miss.join(', ')}`:'');
+  fetch(SCRIPT_URL).then(res=>res.json()).then(d=>{appData=d;updateCategories();renderAdminStonesTable();});
+}
+function updateAdminStoneCats(){const m=document.getElementById('adm_stone_mfg').value.toLowerCase(),cs=document.getElementById('adm_stone_cat');cs.innerHTML='';appData.categories.filter(c=>c.manufacturer.toLowerCase()===m).forEach(c=>cs.add(new Option(c.category,c.category)));}
+function updateAdminRowCats(idx){const m=document.getElementById('adm_st_mfg_'+idx).value.toLowerCase(),cs=document.getElementById('adm_st_cat_'+idx);cs.innerHTML='';appData.categories.filter(c=>c.manufacturer.toLowerCase()===m).forEach(c=>cs.add(new Option(c.category,c.category)));}
+function renderAdminStonesTable(){
+  const body=document.getElementById('admStonesBody'),cnt=document.getElementById('admStoneCount');if(!body)return;
+  const q=(document.getElementById('admStoneSearch').value||'').toLowerCase().trim();
+  const list=appData.stoneTypes.map((s,idx)=>({s,idx})).filter(o=>!q||o.s.name.toLowerCase().includes(q)||o.s.manufacturer.toLowerCase().includes(q)||o.s.category.toLowerCase().includes(q));
+  cnt.innerText=list.length;
+  if(!list.length){body.innerHTML='<tr><td colspan="6" style="text-align:center;color:#94a3b8">Nincs találat</td></tr>';return;}
+  body.innerHTML=list.map(o=>{
+    const s=o.s,i=o.idx;
+    const cats=appData.categories.filter(c=>c.manufacturer.toLowerCase()===s.manufacturer.toLowerCase()).map(c=>`<option value="${c.category}" ${c.category===s.category?'selected':''}>${c.category}</option>`).join('');
+    return `<tr><td><img src="${s.imageUrl||'https://placeholder.com'}" style="width:42px;height:42px;object-fit:cover;border-radius:4px;border:1px solid #cbd5e1"></td><td><select id="adm_st_mfg_${i}" onchange="updateAdminRowCats(${i})" style="padding:4px;font-size:.82rem"><option value="Silestone" ${s.manufacturer.toLowerCase()==='silestone'?'selected':''}>Silestone</option><option value="DEKTON" ${s.manufacturer.toLowerCase()==='dekton'?'selected':''}>DEKTON</option></select></td><td><select id="adm_st_cat_${i}" style="padding:4px;font-size:.82rem;max-width:110px">${cats}</select></td><td><input type="text" id="adm_st_name_${i}" value="${s.name}" style="width:130px;padding:4px;font-size:.82rem"></td><td><input type="file" id="adm_st_file_${i}" accept="image/*" style="width:85px;padding:2px;font-size:.75rem"></td><td style="white-space:nowrap"><button type="button" class="btn-sm btn-save" onclick="saveEditedStone(${i})">✓</button><button type="button" class="btn-sm btn-del" onclick="deleteStoneRow(${i})">✕</button></td></tr>`;
+  }).join('');
+}
+function saveEditedStone(idx){
+  const s=appData.stoneTypes[idx],st=document.getElementById('admStonesStatus'),mfg=document.getElementById('adm_st_mfg_'+idx).value,cat=document.getElementById('adm_st_cat_'+idx).value,name=document.getElementById('adm_st_name_'+idx).value.trim(),fi=document.getElementById('adm_st_file_'+idx);
+  if(!name){st.style.color='#dc2626';st.innerText='A kő neve nem lehet üres!';return;}
+  st.style.color='#2563eb';st.innerText='Kő mentése...';
+  const sendReq=(fileData)=>{fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'updateStone',password:verifiedAdminPass,rowIndex:s.rowIndex,manufacturer:mfg,category:cat,stoneName:name,fileData:fileData})}).then(r=>r.json()).then(r=>{if(r.status==='error'){st.style.color='#dc2626';st.innerText=r.message;return;}st.style.color='#16a34a';st.innerText=r.message;fetch(SCRIPT_URL).then(res=>res.json()).then(d=>{appData=d;updateCategories();renderAdminStonesTable();});}).catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;});};
+  if(fi.files&&fi.files.length){resizeFileToBase64(fi.files.item(0)).then(b64=>sendReq(b64));}else{sendReq('');}
+}
+function deleteStoneRow(idx){
+  const s=appData.stoneTypes[idx],st=document.getElementById('admStonesStatus');
+  if(!confirm(`Biztosan törlöd ezt a követ: ${s.manufacturer} – ${s.name}?`))return;
+  st.style.color='#2563eb';st.innerText='Törlés...';
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'deleteStone',password:verifiedAdminPass,rowIndex:s.rowIndex})}).then(r=>r.json()).then(r=>{if(r.status==='error'){st.style.color='#dc2626';st.innerText=r.message;return;}st.style.color='#16a34a';st.innerText=r.message;fetch(SCRIPT_URL).then(res=>res.json()).then(d=>{appData=d;updateCategories();renderAdminStonesTable();});}).catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;});
+}
+function saveAdminSettings(){
+  const b=document.getElementById('admSaveBtn'),st=document.getElementById('admStatus');b.disabled=true;st.style.color='#2563eb';st.innerText='Mentés...';
+  const updCats=appData.categories.map((c,i)=>({manufacturer:c.manufacturer,category:c.category,price12:Number(document.getElementById('adm_p12_'+i).value)||0,price20:Number(document.getElementById('adm_p20_'+i).value)||0,price30:Number(document.getElementById('adm_p30_'+i).value)||0}));
+  const updFees={edgePrice:Number(document.getElementById('adm_edge').value)||0,backPolishPrice:Number(document.getElementById('adm_polish').value)||0,cutoutSmall:Number(document.getElementById('adm_cs').value)||0,cutoutLarge:Number(document.getElementById('adm_cl').value)||0,holeSmall:Number(document.getElementById('adm_hs').value)||0,holeLarge:Number(document.getElementById('adm_hl').value)||0,packSmall:Number(document.getElementById('adm_ps').value)||0,packLarge:Number(document.getElementById('adm_pl').value)||0,density:Number(document.getElementById('adm_dens').value)||2.5,markupPercent:Number(document.getElementById('adm_markup').value)||0,newPassword:document.getElementById('adm_newpass').value.trim()};
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveSettings',password:verifiedAdminPass,categories:updCats,fees:updFees})}).then(r=>r.json()).then(r=>{b.disabled=false;if(r.status==='error'){st.style.color='#dc2626';st.innerText=r.message;return;}st.style.color='#16a34a';st.innerText=r.message;loadDataFromSheet();setTimeout(()=>closeAdminModal(),1200);}).catch(e=>{b.disabled=false;st.style.color='#dc2626';st.innerText='Hiba: '+e;});
+}
+function submitAll(){const st=document.getElementById('status');if(!itemsList.length){st.style.color='#dc2626';st.innerText='Előbb adj hozzá legalább egy elemet a listához!';return}const b=document.getElementById('saveBtn');b.disabled=true;st.style.color='#2563eb';st.innerText='Mentés a táblázatba...';const cleanItems=itemsList.map(({imgData,...rest})=>rest);fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveQuotes',items:cleanItems,shippingCost:shippingCost,grandTotal:grandTotal})}).then(r=>r.json()).then(r=>{st.style.color='#16a34a';st.innerText=r.message;b.disabled=false;itemsList.length=0;editIndex=-1;document.getElementById('savedJobsSelect').value='';renderList();loadDataFromSheet();setTimeout(()=>st.innerText='',5000);}).catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;b.disabled=false});}
+function uploadStone(){
+  const m=document.getElementById('adm_stone_mfg').value,c=document.getElementById('adm_stone_cat').value,sn=document.getElementById('newStoneName').value.trim(),fi=document.getElementById('stoneImageFile'),se=document.getElementById('uploadStatus'),b=document.getElementById('uploadBtn');
+  if(!c||!sn||!fi.files||!fi.files.length){se.style.color='#dc2626';se.innerText='Add meg a kő nevét és válassz képet!';return;}
+  b.disabled=true;se.style.color='#2563eb';se.innerText='Feldolgozás...';
+  resizeFileToBase64(fi.files.item(0)).then(b64=>{fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'uploadImage',manufacturer:m,category:c,stoneName:sn,fileData:b64})}).then(res=>res.json()).then(res=>{se.style.color='#16a34a';se.innerText=res.message;b.disabled=false;document.getElementById('newStoneName').value='';fi.value='';fetch(SCRIPT_URL).then(r2=>r2.json()).then(d=>{appData=d;updateCategories();renderAdminStonesTable();});}).catch(err=>{se.style.color='#dc2626';se.innerText='Hiba: '+err;b.disabled=false});});
+}
+</script>
+</body>
+</html>
+
+
+
