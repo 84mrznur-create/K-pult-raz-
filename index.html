@@ -547,51 +547,57 @@ function buildMulti3dScene(wrap,boxes){
     const W=cv.width=wrap.clientWidth||900,H=cv.height=wrap.clientHeight||600;ctx.fillStyle='#0f172a';ctx.fillRect(0,0,W,H);
     const sc=(Math.min(W,H)*0.58/maxDim)*zoom,polys=[],addF=(pts,uvs,shade,col,hlE,tex)=>{polys.push({pts,uvs,shade,col,hlE,tex,z:(pts[0].z+pts[1].z+pts[2].z+pts[3].z)/4});};
     boxes.forEach(s=>{
-      const tex=texCache[s.it.imgData]||null,xs=[s.x0,s.x1],zs=[s.z0,s.z1];(s.cuts||[]).forEach(c=>{xs.push(c.x0,c.x1);zs.push(c.z0,c.z1);});
-      const ux=[...new Set(xs)].sort((a,b)=>a-b),uz=[...new Set(zs)].sort((a,b)=>a-b),isHole=(mx,mz)=>(s.cuts||[]).some(c=>mx>c.x0&&mx<c.x1&&mz>c.z0&&mz<c.z1);
-      const baseTop=s.kind==='hatfal'?'#bae6fd':(s.kind==='lefutó'?'#ddd6fe':(s.role==='Sziget'?'#fed7aa':'#e2e8f0'));
-      const sW=Math.max(s.x1-s.x0,1),sD=Math.max(s.z1-s.z0,1),sH=Math.max(s.y1-s.y0,1);
-      const iw=(tex&&tex.complete&&tex.naturalWidth>0)?tex.naturalWidth:100;
-      const ih=(tex&&tex.complete&&tex.naturalHeight>0)?tex.naturalHeight:100;
-      for(let i=0;i<ux.length-1;i++){for(let j=0;j<uz.length-1;j++){
-        const x0=ux[i],x1=ux[i+1],z0=uz[j],z1=uz[j+1],mx=(x0+x1)/2,mz=(z0+z1)/2;if(isHole(mx,mz))continue;
-        const t0=proj(x0,s.y1,z0,W,H,sc),t1=proj(x1,s.y1,z0,W,H,sc),t2=proj(x1,s.y1,z1,W,H,sc),t3=proj(x0,s.y1,z1,W,H,sc);
-        const b0=proj(x0,s.y0,z0,W,H,sc),b1=proj(x1,s.y0,z0,W,H,sc),b2=proj(x1,s.y0,z1,W,H,sc),b3=proj(x0,s.y0,z1,W,H,sc);
-        const u0=((x0-s.x0)/sW)*iw,u1=((x1-s.x0)/sW)*iw,v0=((z0-s.z0)/sD)*ih,v1=((z1-s.z0)/sD)*ih;
-        const uvTop=[{u:u0,v:v0},{u:u1,v:v0},{u:u1,v:v1},{u:u0,v:v1}];
-        const vFB=ih*Math.min(1,sH/sW),vLR=ih*Math.min(1,sH/sD);
-        addF([b0,b1,b2,b3],uvTop,0.45,'#475569',false,tex);
-        addF([t0,t1,t2,t3],uvTop,0.0,baseTop,false,tex);
-        if(j===uz.length-2||isHole(mx,(uz[j+1]+uz[j+2])/2))addF([t3,t2,b2,b3],[{u:u0,v:0},{u:u1,v:0},{u:u1,v:vFB},{u:u0,v:vFB}],0.18,'#94a3b8',j===uz.length-2&&s.edges.eF,tex);
-        if(j===0||isHole(mx,(uz[j-1]+uz[j])/2))addF([t1,t0,b0,b1],[{u:u1,v:0},{u:u0,v:0},{u:u0,v:vFB},{u:u1,v:vFB}],0.28,'#64748b',j===0&&s.edges.eB,tex);
-        if(i===0||isHole((ux[i-1]+ux[i])/2,mz))addF([t0,t3,b3,b0],[{u:v0,v:0},{u:v1,v:0},{u:v1,v:vLR},{u:v0,v:vLR}],0.22,'#94a3b8',i===0&&s.edges.eL,tex);
-        if(i===ux.length-2||isHole((ux[i+1]+ux[i+2])/2,mz))addF([t2,t1,b1,b2],[{u:v1,v:0},{u:v0,v:0},{u:v0,v:vLR},{u:v1,v:vLR}],0.32,'#64748b',i===ux.length-2&&s.edges.eR,tex);
-      }}
-    });
-        boxes.forEach(s=>{
-      (s.flatHoles||[]).forEach(h=>{
-        if(h.x>s.x0&&h.x<s.x1&&h.z>s.z0&&h.z<s.z1){
-          const pts=[];for(let a=0;a<20;a++){const ang=(a/20)*Math.PI*2;pts.push(proj(h.x+Math.cos(ang)*h.r,s.y1+0.4,h.z+Math.sin(ang)*h.r,W,H,sc));}
-          const avgZ=pts.reduce((acc,p)=>acc+p.z,0)/pts.length;
-          polys.push({pts,isHolePoly:true,z:avgZ-0.5});
+    const isFront = pts => ((pts[1].x - pts[0].x) * (pts[2].y - pts[0].y) - (pts[1].y - pts[0].y) * (pts[2].x - pts[0].x)) > 0;
+    boxes.forEach(s => {
+      (s.flatHoles || []).forEach(h => {
+        if (h.x > s.x0 && h.x < s.x1 && h.z > s.z0 && h.z < s.z1) {
+          const pts = [];
+          for (let a = 0; a < 20; a++) {
+            const ang = (a / 20) * Math.PI * 2;
+            pts.push(proj(h.x + Math.cos(ang) * h.r, s.y1 + 0.5, h.z + Math.sin(ang) * h.r, W, H, sc));
+          }
+          if (isFront(pts)) {
+            const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / pts.length;
+            polys.push({ pts, isHolePoly: true, z: avgZ - 50 });
+          }
         }
       });
-      (s.wallHoles||[]).forEach(h=>{
-        if(h.plane==='z'&&h.x>s.x0&&h.x<s.x1&&h.y>s.y0&&h.y<s.y1){
-          [h.z0-0.4,h.z1+0.4].forEach(zp=>{
-            const pts=[];for(let a=0;a<20;a++){const ang=(a/20)*Math.PI*2;pts.push(proj(h.x+Math.cos(ang)*h.r,h.y+Math.sin(ang)*h.r,zp,W,H,sc));}
-            const avgZ=pts.reduce((acc,p)=>acc+p.z,0)/pts.length;
-            polys.push({pts,isHolePoly:true,z:avgZ-0.5});
+      (s.wallHoles || []).forEach(h => {
+        if (h.plane === 'z' && h.x > s.x0 && h.x < s.x1 && h.y > s.y0 && h.y < s.y1) {
+          [
+            { zp: h.z1 + 0.5, dir: 1 },
+            { zp: h.z0 - 0.5, dir: -1 }
+          ].forEach(side => {
+            const pts = [];
+            for (let a = 0; a < 20; a++) {
+              const ang = side.dir * (a / 20) * Math.PI * 2;
+              pts.push(proj(h.x + Math.cos(ang) * h.r, h.y + Math.sin(ang) * h.r, side.zp, W, H, sc));
+            }
+            if (isFront(pts)) {
+              const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / pts.length;
+              polys.push({ pts, isHolePoly: true, z: avgZ - 50 });
+            }
           });
-        }else if(h.plane==='x'&&h.z>s.z0&&h.z<s.z1&&h.y>s.y0&&h.y<s.y1){
-          [h.x0-0.4,h.x1+0.4].forEach(xp=>{
-            const pts=[];for(let a=0;a<20;a++){const ang=(a/20)*Math.PI*2;pts.push(proj(xp,h.y+Math.sin(ang)*h.r,h.z+Math.cos(ang)*h.r,W,H,sc));}
-            const avgZ=pts.reduce((acc,p)=>acc+p.z,0)/pts.length;
-            polys.push({pts,isHolePoly:true,z:avgZ-0.5});
+        } else if (h.plane === 'x' && h.z > s.z0 && h.z < s.z1 && h.y > s.y0 && h.y < s.y1) {
+          [
+            { xp: h.x1 + 0.5, dir: 1 },
+            { xp: h.x0 - 0.5, dir: -1 }
+          ].forEach(side => {
+            const pts = [];
+            for (let a = 0; a < 20; a++) {
+              const ang = side.dir * (a / 20) * Math.PI * 2;
+              pts.push(proj(side.xp, h.y + Math.sin(ang) * h.r, h.z + Math.cos(ang) * h.r, W, H, sc));
+            }
+            if (isFront(pts)) {
+              const avgZ = pts.reduce((acc, p) => acc + p.z, 0) / pts.length;
+              polys.push({ pts, isHolePoly: true, z: avgZ - 50 });
+            }
           });
         }
       });
     });
+    polys.sort((a, b) => b.z - a.z);
+    polys.forEach(p => {
     polys.sort((a,b)=>b.z-a.z);
     polys.forEach(p=>{
             if(p.isHolePoly){ctx.beginPath();p.pts.forEach((pt,idx)=>idx===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();return;}
