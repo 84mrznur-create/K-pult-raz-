@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxINwBvBveQiB3GDbcgPYNbpZmmB_pizC034W9GYciYBQDpTIT464UhFwM-1Qrq2Ye1/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynXKDZhl-gtw-CBr6Qa_uJttLf03FkeKgIGnDC7d5yhOBJ64pUVTghcMm8BYInmMrR/exec";
 </script>
 <style>
 body{font-family:'Segoe UI',sans-serif;background:transparent;color:#1e293b;padding:8px;margin:0}
@@ -50,8 +50,9 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px;margin
 <body>
 <div class="container">
   <div class="top-bar"><h2>Kőpult Árazó Kalkulátor (€)</h2><button type="button" class="btn-admin" onclick="openAdminModal()">⚙️ Adattörzs / Árak</button></div>
-  <div class="grid">
-    <div class="form-group"><label>Munkaszám *</label><input type="text" id="jobNumber" placeholder="pl. M-2026-001" oninput="calculate()"></div>
+   <div class="grid">
+    <div class="form-group"><label>Munkaszám * (28xx / 29xx)</label><input type="text" id="jobNumber" maxlength="4" inputmode="numeric" placeholder="pl. 2801" oninput="validateJobNumber(this)"></div>
+    <div class="form-group"><label>Megrendelő *</label><input type="text" id="customerName" placeholder="Megrendelő neve..." oninput="calculate()"></div>
     <div class="form-group"><label style="color:#0f172a">Elemtípus *</label><select id="itemType" onchange="onItemTypeChange()"><option value="pult">Pult</option><option value="sziget">Sziget</option><option value="hatfal">Hátfal</option><option value="lefutó">Lefutó</option></select></div>
     <div class="form-group"><label>Bútor alkód</label><select id="subCode" onchange="calculate()"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>K</option><option>L</option><option>M</option><option>N</option><option>P</option><option>Q</option></select></div>
     <div class="form-group"><label style="color:#2563eb">📂 Mentett munkaszám</label><select id="savedJobsSelect" onchange="loadSavedQuote(this.value)"><option value="">-- Új ajánlat / Válassz --</option></select></div>
@@ -163,6 +164,13 @@ let appData={categories:[],stoneTypes:[],fees:{},savedQuotes:{}},currentCalc={},
 const formatEur=n=>Number(n).toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 function openModal(){const s=document.getElementById('stoneImg').src;if(s&&!s.includes('placeholder')){document.getElementById('modalImg').src=s;document.getElementById('imgModal').style.display='flex'}}
 window.onload=()=>loadDataFromSheet();
+function validateJobNumber(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=1&&v[0]!=='2')v='';
+  if(v.length>=2&&v[1]!=='8'&&v[1]!=='9')v=v[0];
+  el.value=v.slice(0,4);
+  calculate();
+}  
 function onItemTypeChange(){
   const t=document.getElementById('itemType').value;
   document.getElementById('szigetOptionsBox').style.display=(t==='sziget')?'block':'none';
@@ -289,6 +297,7 @@ function calculate(){
   document.getElementById('dispArea').innerText=area.toFixed(2)+' m²';document.getElementById('dispWeight').innerText=weight.toFixed(1)+' kg';
   document.getElementById('dispEdge').innerText=efm.toFixed(2)+' fm';document.getElementById('dispPack').innerText=pt;document.getElementById('dispTotal').innerText=formatEur(tot);
   currentCalc={jobNumber:document.getElementById('jobNumber').value.trim(),itemType,parentRef,parentPultIdx,attachSide,attachOffset,backPolish,backPolishWidth,subCode:document.getElementById('subCode').value,manufacturer:mVal,category:cs.value,stoneType:ts.value.trim(),imgData:foundSt&&foundSt.imageUrl?foundSt.imageUrl:'',thickness:th,length:l,width:w,area:Number(area.toFixed(3)),weight:Number(weight.toFixed(1)),edgeLength:Number(efm.toFixed(2)),eL1,eL2,eW1,eW2,cutouts:currentCutouts.map(c=>({...c})),bsHoles:itemType==='hatfal'?currentBsHoles.map(h=>({...h})):[],cutoutSmall:totCS,cutoutLarge:totCL,holeSmall:hS,holeLarge:hL,packagingText:pt,totalPrice:tot};
+  currentCalc={jobNumber:document.getElementById('jobNumber').value.trim(),customerName:document.getElementById('customerName').value.trim(),itemType,parentRef,parentPultIdx,attachSide,attachOffset,backPolish,backPolishWidth,subCode:document.getElementById('subCode').value,manufacturer:mVal,category:cs.value,stoneType:ts.value.trim(),imgData:foundSt&&foundSt.imageUrl?foundSt.imageUrl:'',thickness:th,length:l,width:w,area:Number(area.toFixed(3)),weight:Number(weight.toFixed(1)),edgeLength:Number(efm.toFixed(2)),eL1,eL2,eW1,eW2,cutouts:currentCutouts.map(c=>({...c})),bsHoles:itemType==='hatfal'?currentBsHoles.map(h=>({...h})):[],cutoutSmall:totCS,cutoutLarge:totCL,holeSmall:hS,holeLarge:hL,packagingText:pt,totalPrice:tot};
 }
 function drawIsoThumb(cv,item){
   if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
@@ -370,6 +379,9 @@ function applyBulkStoneChange(){
 }
 function saveItemToList(){
   calculate();const st=document.getElementById('status');
+  if(!/^2[89]\d{2}$/.test(currentCalc.jobNumber)){st.style.color='#dc2626';st.innerText='A munkaszám csak 4 számjegyű lehet, és 28-cal vagy 29-cel kell kezdődnie (pl. 2801)!';return}
+  if(!currentCalc.customerName){st.style.color='#dc2626';st.innerText='Add meg a megrendelő nevét!';return}
+  calculate();const st=document.getElementById('status');
   if(!currentCalc.jobNumber){st.style.color='#dc2626';st.innerText='Add meg a munkaszámot!';return}
   if(!currentCalc.category){st.style.color='#dc2626';st.innerText='Válassz kategóriát!';return}
   if(!currentCalc.stoneType){currentCalc.stoneType='(Nincs megadva)';}
@@ -403,6 +415,9 @@ function editItem(idx){
   const bsSmall=(item.itemType==='hatfal'&&item.bsHoles)?item.bsHoles.filter(g=>g.size==='small').reduce((s,g)=>s+(Math.max(1,Number(g.count)||1)),0):0;
   const bsLarge=bsCount-bsSmall;
   document.getElementById('jobNumber').value=item.jobNumber;document.getElementById('itemType').value=item.itemType||'pult';onItemTypeChange();
+  document.getElementById('customerName').value=item.customerName||'';
+  document.getElementById('customerName').value=(itemsList[0]&&itemsList[0].customerName)||'';
+  document.getElementById('customerName').value='';
   const ref=item.parentRef||(Number(item.parentPultIdx)>=0?'pult:'+item.parentPultIdx:'');document.getElementById('parentPultSelect').value=ref;
   document.getElementById('attachSide').value=item.attachSide||(item.itemType==='hatfal'?'top':'left');document.getElementById('attachOffset').value=(item.attachOffset!==undefined?item.attachOffset:300);
   document.getElementById('backPolish').checked=!!item.backPolish;onBackPolishToggle();document.getElementById('backPolishWidth').value=item.backPolishWidth||100;
