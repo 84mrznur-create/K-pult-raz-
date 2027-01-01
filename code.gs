@@ -72,7 +72,7 @@ function getAppDataJson() {
     const qData = qSheet.getDataRange().getValues();
     for (let i = 1; i < qData.length; i++) {
       const jobNum = String(qData[i][1] || "").trim();
-      const rawJson = qData[i][16];
+      const rawJson = qData[i][17];
       if (jobNum && rawJson) {
         try {
           const parsed = JSON.parse(rawJson);
@@ -202,8 +202,8 @@ function doPost(e) {
     let qSheet = ss.getSheetByName("Kalkulációk");
     if (!qSheet) {
       qSheet = ss.insertSheet("Kalkulációk");
-      qSheet.appendRow(["Dátum", "Munkaszám", "Alkód", "Gyártó", "Kategória", "Kő típus", "Vastagság (mm)", "Hossz (mm)", "Szélesség (mm)", "Terület (m²)", "Súly (kg)", "Élmegmunkálás (fm)", "Kivágás (db)", "Furat (db)", "Csomagolás", "Tétel ár (€)", "Műszaki_JSON"]);
-      qSheet.hideColumns(17);
+      qSheet.appendRow(["Dátum", "Munkaszám", "Megrendelő", "Alkód", "Gyártó", "Kategória", "Kő típus", "Vastagság (mm)", "Hossz (mm)", "Szélesség (mm)", "Terület (m²)", "Súly (kg)", "Élmegmunkálás (fm)", "Kivágás (db)", "Furat (db)", "Csomagolás", "Tétel ár (€)", "Műszaki_JSON"]);
+      qSheet.hideColumns(18);
     }
     const jobNums = [...new Set(payload.items.map(it => String(it.jobNumber).trim()))];
     if (qSheet.getLastRow() > 1) {
@@ -219,9 +219,9 @@ function doPost(e) {
       const tLabel = typeLabels[item.itemType] || "Pult";
       const extraTxt = (item.extraItems && item.extraItems.length) ? " + " + item.extraItems.map(ex => ex.name + " (" + ex.qty + " " + ex.unit + ")").join(", ") : "";
       const stoneDesc = item.stoneType + " [" + tLabel + (item.backPolish ? " + Hátsó polír (" + (item.backPolishWidth || 0) + "mm)" : "") + extraTxt + "]";
-      qSheet.appendRow([now, item.jobNumber, item.subCode, item.manufacturer, item.category, stoneDesc, item.thickness, item.length, item.width, item.area, item.weight, item.edgeLength, (item.cutoutSmall + item.cutoutLarge), (item.holeSmall + item.holeLarge), item.packagingText, item.totalPrice, JSON.stringify(techCopy)]);
+      qSheet.appendRow([now, item.jobNumber, item.customerName || "", item.subCode, item.manufacturer, item.category, stoneDesc, item.thickness, item.length, item.width, item.area, item.weight, item.edgeLength, (item.cutoutSmall + item.cutoutLarge), (item.holeSmall + item.holeLarge), item.packagingText, item.totalPrice, JSON.stringify(techCopy)]);
     });
-    qSheet.appendRow([now, payload.items[0].jobNumber, "ÖSSZESEN", "", "", "", "", "", "", "", "", "", "", "", "Szállítás: " + payload.shippingCost + " €", payload.grandTotal, ""]);
+    qSheet.appendRow([now, payload.items[0].jobNumber, payload.items[0].customerName || "", "ÖSSZESEN", "", "", "", "", "", "", "", "", "", "", "", "Szállítás: " + payload.shippingCost + " €", payload.grandTotal, ""]);
     return jsonResp({ status: "success", message: "Ajánlat sikeresen mentve / frissítve!" });
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
