@@ -728,8 +728,17 @@ function saveAdminSettings(){
   const updFees={edgePrice:Number(document.getElementById('adm_edge').value)||0,backPolishPrice:Number(document.getElementById('adm_polish').value)||0,cutoutSmall:Number(document.getElementById('adm_cs').value)||0,cutoutLarge:Number(document.getElementById('adm_cl').value)||0,holeSmall:Number(document.getElementById('adm_hs').value)||0,holeLarge:Number(document.getElementById('adm_hl').value)||0,packSmall:Number(document.getElementById('adm_ps').value)||0,packLarge:Number(document.getElementById('adm_pl').value)||0,density:Number(document.getElementById('adm_dens').value)||2.5,markupPercent:Number(document.getElementById('adm_markup').value)||0,newPassword:document.getElementById('adm_newpass').value.trim()};
   fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveSettings',password:verifiedAdminPass,categories:updCats,fees:updFees})}).then(r=>r.json()).then(r=>{b.disabled=false;if(r.status==='error'){st.style.color='#dc2626';st.innerText=r.message;return;}st.style.color='#16a34a';st.innerText=r.message;loadDataFromSheet();setTimeout(()=>closeAdminModal(),1200);}).catch(e=>{b.disabled=false;st.style.color='#dc2626';st.innerText='Hiba: '+e;});
 }
-function submitAll(){const st=document.getElementById('status');if(!itemsList.length){st.style.color='#dc2626';st.innerText='Előbb adj hozzá legalább egy elemet a listához!';return}const b=document.getElementById('saveBtn');b.disabled=true;st.style.color='#2563eb';st.innerText='Mentés a táblázatba...';const cleanItems=itemsList.map(({imgData,...rest})=>rest);fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveQuotes',items:cleanItems,shippingCost:shippingCost,grandTotal:grandTotal})}).then(r=>r.json()).then(r=>{st.style.color='#16a34a';st.innerText=r.message;b.disabled=false;itemsList.length=0;editIndex=-1;document.getElementById('savedJobsSelect').value='';renderList();loadDataFromSheet();setTimeout(()=>st.innerText='',5000);}).catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;b.disabled=false});}
-function uploadStone(){
+function submitAll(){
+  const st=document.getElementById('status');
+  if(!itemsList.length){st.style.color='#dc2626';st.innerText='Előbb adj hozzá legalább egy elemet a listához!';return;}
+  const b=document.getElementById('saveBtn');b.disabled=true;st.style.color='#2563eb';st.innerText='Mentés a táblázatba...';
+  const cleanItems=itemsList.map(({imgData,...rest})=>rest);
+  fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveQuotes',items:cleanItems,shippingCost:shippingCost,grandTotal:grandTotal})})
+  .then(r=>r.json())
+  .then(r=>{st.style.color='#16a34a';st.innerText=r.message;b.disabled=false;itemsList.length=0;editIndex=-1;document.getElementById('savedJobsSelect').value='';renderList();loadDataFromSheet();setTimeout(()=>st.innerText='',5000);})
+  .catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;b.disabled=false;});
+}
+  function uploadStone(){
   const m=document.getElementById('adm_stone_mfg').value,c=document.getElementById('adm_stone_cat').value,sn=document.getElementById('newStoneName').value.trim(),fi=document.getElementById('stoneImageFile'),se=document.getElementById('uploadStatus'),b=document.getElementById('uploadBtn');
   if(!c||!sn||!fi.files||!fi.files.length){se.style.color='#dc2626';se.innerText='Add meg a kő nevét és válassz képet!';return;}
   b.disabled=true;se.style.color='#2563eb';se.innerText='Feldolgozás...';
