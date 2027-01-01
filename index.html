@@ -598,9 +598,7 @@ function buildMulti3dScene(wrap,boxes){
     });
     polys.sort((a, b) => b.z - a.z);
     polys.forEach(p => {
-    polys.sort((a,b)=>b.z-a.z);
-    polys.forEach(p=>{
-            if(p.isHolePoly){ctx.beginPath();p.pts.forEach((pt,idx)=>idx===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();return;}
+      if(p.isHolePoly){ctx.beginPath();p.pts.forEach((pt,idx)=>idx===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.closePath();ctx.fillStyle='#0f172a';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;ctx.stroke();return;}
       if(p.tex&&p.tex.complete&&p.tex.naturalWidth>0){
         drawTexturedQuad(ctx,p.tex,p.pts,p.uvs);
         if(p.shade>0){ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);ctx.lineTo(p.pts[1].x,p.pts[1].y);ctx.lineTo(p.pts[2].x,p.pts[2].y);ctx.lineTo(p.pts[3].x,p.pts[3].y);ctx.closePath();ctx.fillStyle=`rgba(15,23,42,${p.shade})`;ctx.fill();}
@@ -609,7 +607,7 @@ function buildMulti3dScene(wrap,boxes){
       }
       if(p.hlE){ctx.beginPath();ctx.moveTo(p.pts[0].x,p.pts[0].y);ctx.lineTo(p.pts[1].x,p.pts[1].y);ctx.lineTo(p.pts[2].x,p.pts[2].y);ctx.lineTo(p.pts[3].x,p.pts[3].y);ctx.closePath();ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.stroke();}
     });
-    boxes.forEach(s=>{
+    boxes.forEach(s => {
       const p0=proj(s.x0,s.y1,s.z0,W,H,sc),p1=proj(s.x1,s.y1,s.z0,W,H,sc),p2=proj(s.x1,s.y1,s.z1,W,H,sc),p3=proj(s.x0,s.y1,s.z1,W,H,sc);
       ctx.strokeStyle='#1e293b';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.closePath();ctx.stroke();
       if(s.kind==='pult'){ctx.fillStyle=s.role==='Sziget'?'#fb923c':'#38bdf8';ctx.font='bold 12px sans-serif';ctx.fillText(`#${s.num}${s.role?' ['+s.role+']':''}: ${s.it.length}×${s.it.width}`,(p0.x+p2.x)/2-45,(p0.y+p2.y)/2);}
