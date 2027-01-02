@@ -45,6 +45,13 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px;margin
 .modal-3d-box{background:#0f172a;width:96vw;height:92vh;border-radius:12px;border:1px solid #334155;display:flex;flex-direction:column;overflow:hidden;position:relative}.modal-3d-hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1e293b;color:#fff;font-size:.9rem;gap:10px;flex-wrap:wrap}.btn-hdr{padding:6px 12px;font-size:.82rem;margin:0;width:auto;border-radius:6px}
 #canvas3dWrap{flex:1;width:100%;height:100%;cursor:grab}#canvas3dWrap:active{cursor:grabbing}
 .admin-box{background:#fff;width:94vw;max-width:780px;max-height:90vh;border-radius:12px;padding:20px;overflow-y:auto;box-sizing:border-box}.admin-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px}.admin-tbl input{width:78px;padding:5px;font-size:.88rem}
+.job-search-wrap{position:relative}
+.job-dropdown{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #93c5fd;border-radius:8px;box-shadow:0 8px 20px rgba(15,23,42,.15);max-height:240px;overflow-y:auto;z-index:500;margin-top:4px;display:none}
+.job-opt{padding:8px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:.86rem;line-height:1.35}
+.job-opt:last-child{border-bottom:none}
+.job-opt:hover{background:#eff6ff}
+.job-opt b{color:#1e3a8a}
+.job-opt span{color:#475569;display:block;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -55,7 +62,14 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px;margin
     <div class="form-group"><label>Megrendelő *</label><input type="text" id="customerName" placeholder="Megrendelő neve..." oninput="calculate()"></div>
     <div class="form-group"><label style="color:#0f172a">Elemtípus *</label><select id="itemType" onchange="onItemTypeChange()"><option value="pult">Pult</option><option value="sziget">Sziget</option><option value="hatfal">Hátfal</option><option value="lefutó">Lefutó</option></select></div>
     <div class="form-group"><label>Bútor alkód</label><select id="subCode" onchange="calculate()"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>K</option><option>L</option><option>M</option><option>N</option><option>P</option><option>Q</option></select></div>
-    <div class="form-group"><label style="color:#2563eb">📂 Mentett munkaszám</label><select id="savedJobsSelect" onchange="loadSavedQuote(this.value)"><option value="">-- Új ajánlat / Válassz --</option></select></div>
+    <div class="form-group job-search-wrap">
+      <label style="color:#2563eb">🔍 Mentett keresése (Munkaszám / Megrendelő)</label>
+      <div style="display:flex;gap:4px">
+        <input type="text" id="savedJobsSearch" placeholder="Írd be: 2801 vagy név..." oninput="filterSavedJobs()" onfocus="filterSavedJobs()" autocomplete="off" style="flex:1;min-width:0">
+        <button type="button" onclick="clearLoadedQuote()" title="Új ajánlat indítása" style="margin:0;padding:0 10px;width:auto;background:#e2e8f0;color:#334155;font-size:.82rem">Új</button>
+      </div>
+      <div id="savedJobsDropdown" class="job-dropdown"></div>
+    </div>
   </div>
   <div id="szigetOptionsBox" class="sub-box" style="display:none;background:#fff7ed;border-color:#fdba74">
     <div class="sub-box-title" style="color:#9a3412;margin-bottom:6px"><span>🏝️ Sziget kiegészítő elemek (automatikus hozzáadás a listához és a 3D-hez)</span></div>
@@ -207,12 +221,48 @@ function refreshParentPultDropdown(){
 function loadDataFromSheet(sel){
   document.getElementById('previewTitle').innerText='Adatok betöltése...';
   fetch(SCRIPT_URL).then(r=>r.json()).then(d=>{
-    appData=d;const sjs=document.getElementById('savedJobsSelect');
-    if(sjs&&d.savedQuotes){const cur=sjs.value;sjs.innerHTML='<option value="">-- Új ajánlat / Válassz mentettet --</option>';Object.keys(d.savedQuotes).sort().reverse().forEach(jn=>sjs.add(new Option(`${jn} (${d.savedQuotes[jn].length} tétel)`,jn)));if(cur&&d.savedQuotes[cur])sjs.value=cur;}
+    appData=d;
     if(!d.categories||!d.categories.length){document.getElementById('previewTitle').innerText='Nincsenek kategóriák!';}
     else{updateCategories();if(sel){document.getElementById('stoneType').value=sel;updateStonePreview()}}
   }).catch(e=>{document.getElementById('previewTitle').innerText='Kapcsolódási hiba: '+e;});
 }
+function filterSavedJobs(){
+  const inp=document.getElementById('savedJobsSearch'),dd=document.getElementById('savedJobsDropdown');
+  if(!inp||!dd)return;
+  const q=inp.value.toLowerCase().trim(),quotes=appData.savedQuotes||{};
+  const keys=Object.keys(quotes).sort().reverse();
+  const matches=keys.filter(jn=>{
+    const items=quotes[jn]||[];
+    const cust=(items[0]&&items[0].customerName)?String(items[0].customerName):'';
+    return !q||jn.toLowerCase().includes(q)||cust.toLowerCase().includes(q);
+  });
+  if(!matches.length){
+    dd.innerHTML='<div style="padding:10px;color:#94a3b8;font-size:.84rem">Nincs találat</div>';
+  }else{
+    dd.innerHTML=matches.map(jn=>{
+      const items=quotes[jn]||[];
+      const cust=(items[0]&&items[0].customerName)||'(Nincs megrendelő)';
+      return `<div class="job-opt" onmousedown="selectSavedJob('${jn}')"><b>${jn}</b> – ${cust}<span>${items.length} tétel</span></div>`;
+    }).join('');
+  }
+  dd.style.display='block';
+}
+function selectSavedJob(jn){
+  const quotes=appData.savedQuotes||{},items=quotes[jn]||[];
+  const cust=(items[0]&&items[0].customerName)||'';
+  document.getElementById('savedJobsSearch').value=cust?`${jn} – ${cust}`:jn;
+  document.getElementById('savedJobsDropdown').style.display='none';
+  loadSavedQuote(jn);
+}
+function clearLoadedQuote(){
+  document.getElementById('savedJobsSearch').value='';
+  document.getElementById('savedJobsDropdown').style.display='none';
+  loadSavedQuote('');
+}
+document.addEventListener('click',e=>{
+  const wrap=document.querySelector('.job-search-wrap'),dd=document.getElementById('savedJobsDropdown');
+  if(wrap&&dd&&!wrap.contains(e.target))dd.style.display='none';
+});  
 function loadSavedQuote(jobNum){
   const st=document.getElementById('status');
   if(!jobNum||!appData.savedQuotes||!appData.savedQuotes[jobNum]){itemsList.length=0;editIndex=-1;document.getElementById('jobNumber').value='';renderList();st.innerText='';return;}
@@ -735,7 +785,8 @@ function submitAll(){
   const cleanItems=itemsList.map(({imgData,...rest})=>rest);
   fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'saveQuotes',items:cleanItems,shippingCost:shippingCost,grandTotal:grandTotal})})
   .then(r=>r.json())
-  .then(r=>{st.style.color='#16a34a';st.innerText=r.message;b.disabled=false;itemsList.length=0;editIndex=-1;document.getElementById('savedJobsSelect').value='';renderList();loadDataFromSheet();setTimeout(()=>st.innerText='',5000);})
+  .then(r=>{st.style.color='#16a34a';st.innerText=r.message;b.disabled=false;itemsList.length=0;editIndex=-1;const sjs=document.getElementById('savedJobsSearch');if(sjs)sjs.value='';
+renderList();loadDataFromSheet();setTimeout(()=>st.innerText='',5000);})
   .catch(e=>{st.style.color='#dc2626';st.innerText='Hiba: '+e;b.disabled=false;});
 }
   function uploadStone(){
